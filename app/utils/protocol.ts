@@ -81,41 +81,30 @@ export function calculateNextMilestone(heightInput: unknown, localeInput: unknow
     }
   }
 
-  if (h < 2000) {
+  if (h < 4800) {
     return {
-      target: 2000,
+      target: 4800,
       prev: 200,
       eraName: isTr ? 'Aşama 2 Aktif: PoS + ADAM VRF' : 'Phase 2 Active: PoS + ADAM VRF',
-      nextName: isTr ? 'Aşama 3: PoBLS Çekilişi (Blok 2.000)' : 'Phase 3: PoBLS Lottery (Block 2,000)',
-      remaining: 2000 - h,
-      progress: Math.min(100, Math.max(5, ((h - 200) / 1800) * 100))
+      nextName: isTr ? 'Aşama 3: PoMBL v12 (Blok 4.800)' : 'Phase 3: PoMBL v12 (Block 4,800)',
+      remaining: 4800 - h,
+      progress: Math.min(100, Math.max(5, ((h - 200) / 4600) * 100))
     }
   }
 
-  if (h < 2200) {
+  if (h < 5000) {
     return {
-      target: 2200,
-      prev: 2000,
-      eraName: isTr ? 'Aşama 3 Aktif: PoBLS Eşik Çekilişi' : 'Phase 3 Active: PoBLS Threshold Lottery',
-      nextName: isTr ? 'Aşama 4: Model D Dağılımı (Blok 2.200)' : 'Phase 4: Model D Splits (Block 2,200)',
-      remaining: 2200 - h,
-      progress: Math.min(100, Math.max(5, ((h - 2000) / 200) * 100))
+      target: 5000,
+      prev: 4800,
+      eraName: isTr ? 'Aşama 3 Aktif: PoMBL v12 (4.080 Perm)' : 'Phase 3 Active: PoMBL v12 (4,080 Perm)',
+      nextName: isTr ? 'Aşama 4: Model D + PoBLS LLMQ (Blok 5.000)' : 'Phase 4: Model D + PoBLS LLMQ (Block 5,000)',
+      remaining: 5000 - h,
+      progress: Math.min(100, Math.max(5, ((h - 4800) / 200) * 100))
     }
   }
 
-  if (h < 10000) {
-    return {
-      target: 10000,
-      prev: 2200,
-      eraName: isTr ? 'Aşama 4 Aktif: Tam Model D Konsensüsü' : 'Phase 4 Active: Full Model D Consensus',
-      nextName: isTr ? 'Standart Emisyon (Blok 10.000)' : 'Standard Emission (Block 10,000)',
-      remaining: 10000 - h,
-      progress: Math.min(100, Math.max(10, ((h - 2200) / 7800) * 100))
-    }
-  }
-
-  const quarterIndex = Math.floor((h - 10000) / 259200)
-  const prev = 10000 + quarterIndex * 259200
+  const quarterIndex = Math.floor((h - 2) / 259200)
+  const prev = 2 + quarterIndex * 259200
   const target = prev + 259200
   return {
     target,
@@ -131,6 +120,9 @@ export function calculateNextMilestone(heightInput: unknown, localeInput: unknow
   }
 }
 
+const FIXED_SCALE = 1000000000000000000n // 10^18
+const DECAY_NUM = 978500000000000000n // 0.9785 * 10^18
+
 export function calculateTotalBlockReward(heightInput: unknown): number {
   const raw = typeof heightInput === 'number' ? heightInput : Number(heightInput)
   if (!Number.isFinite(raw) || raw <= 1) {
@@ -138,13 +130,23 @@ export function calculateTotalBlockReward(heightInput: unknown): number {
   }
   const h = sanitizeBlockHeight(raw, 1)
   if (h <= 1) return 0
-  if (h <= 2200) return 40
-  if (h <= 5000) return 30
-  if (h < 10000) return 20
 
-  const period = Math.floor((h - 10000) / 259200)
-  const subsidy = 15.0 * Math.pow(0.981, period)
-  return Math.max(0, parseFloat((Math.floor(subsidy * 1e8 + 0.5) / 1e8).toFixed(8)))
+  const period = Math.floor((h - 2) / 259200)
+  let factor = FIXED_SCALE
+  let base = DECAY_NUM
+  let exp = Math.max(0, period)
+  while (exp > 0) {
+    if ((exp & 1) === 1) {
+      factor = (factor * base + FIXED_SCALE / 2n) / FIXED_SCALE
+    }
+    exp >>= 1
+    if (exp > 0) {
+      base = (base * base + FIXED_SCALE / 2n) / FIXED_SCALE
+    }
+  }
+  const rawSubsidy = BigInt(17 * 1e8) * factor
+  const sats = Number((rawSubsidy + FIXED_SCALE / 2n) / FIXED_SCALE)
+  return Math.max(0, Math.round(sats) / 1e8)
 }
 
 export function calculateEmissionEpochLabel(heightInput: unknown, localeInput: unknown = 'tr'): string {
@@ -156,15 +158,12 @@ export function calculateEmissionEpochLabel(heightInput: unknown, localeInput: u
   }
 
   const h = sanitizeBlockHeight(raw, 1)
-  if (h < 2200) return isTr ? 'Erken Başlangıç Dönemi (40 KRISTA)' : 'Early Bootstrap Era (40 KRISTA)'
-  if (h === 2200) return isTr ? 'Model D Başlangıç Dönemi (40 KRISTA)' : 'Model D Bootstrap Era (40 KRISTA)'
-  if (h <= 5000) return isTr ? 'Model D Başlangıç Dönemi (30 KRISTA)' : 'Model D Bootstrap Era (30 KRISTA)'
-  if (h < 10000) return isTr ? 'Model D Geçiş Dönemi (20 KRISTA)' : 'Model D Transition Era (20 KRISTA)'
+  if (h < 5000) return isTr ? 'Model D Öncesi Dönem (17 KRISTA)' : 'Pre-Model D Era (17 KRISTA)'
 
-  const period = Math.floor((h - 10000) / 259200) + 1
+  const period = Math.floor((h - 2) / 259200) + 1
   return isTr
-    ? `Standart Emisyon • Çeyrek #${period} (%1.9 Azalma)`
-    : `Standard Emission • Quarter #${period} (1.9% Decay)`
+    ? `Standart Emisyon • Çeyrek #${period} (%2.15 Azalma)`
+    : `Standard Emission • Quarter #${period} (2.15% Decay)`
 }
 
 export interface ModelDSplitPercentages {
@@ -191,7 +190,7 @@ export function calculateModelDSplits(heightInput: unknown): ModelDSplitPercenta
   const devPercent = 7.0
   const remaining = parseFloat((100.0 - devPercent).toFixed(4))
 
-  if (h >= 2200) {
+  if (h >= 5000) {
     return {
       dev: devPercent,
       mn: parseFloat((remaining * 0.35).toFixed(4)),
@@ -206,8 +205,8 @@ export function calculateModelDSplits(heightInput: unknown): ModelDSplitPercenta
       dev: devPercent,
       mn: 0.0,
       quorum: 0.0,
-      participants: parseFloat((remaining * 0.40).toFixed(4)),
-      producer: parseFloat((remaining * 0.60).toFixed(4))
+      participants: parseFloat((remaining * 0.75).toFixed(4)),
+      producer: parseFloat((remaining * 0.25).toFixed(4))
     }
   }
 

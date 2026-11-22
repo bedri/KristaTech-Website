@@ -22,7 +22,7 @@ const { data: statusData, refresh } = await useFetch('/api/status', {
 // 1. Live Blockchain & Milestone Telemetry
 const currentBlock = ref(sanitizeBlockHeight(statusData.value?.height, 997))
 const masternodesCount = computed(() => statusData.value?.masternodes?.enabled ?? 0)
-const circulatingSupply = computed(() => statusData.value?.totalSupply ?? 19800)
+const circulatingSupply = computed(() => statusData.value?.totalSupply ?? 16932)
 
 const nextMilestone = computed(() => calculateNextMilestone(currentBlock.value, locale.value))
 
@@ -71,16 +71,16 @@ const consensusSteps = computed(() =>
   locale.value === 'tr'
     ? [
         'Önceki bloktan VRF tohumu (rolling-seed) üretiliyor...',
-        'Komite seçiliyor: 11 Madenci + 1 Koordinatör...',
-        '18 dinamik ASIC-dirençli bulmaca ve 3\'lü permütasyon doğrulanıyor (X11KVS/Hamsi/Fugue)...',
-        'BLS12-381 ve secp256k1 imza payları birleştiriliyor...',
+        '4.200:250:10 Adil Karekök VRF (≥%75 MN tabanı) ile 7+1+3 Dual-Track komite seçiliyor...',
+        '17 tek geçişli ASIC-dirençli bulmaca ve 4.080 3\'lü permütasyon doğrulanıyor (Hamsi/Fugue/Shabal)...',
+        'KTDIP3 BLS12-381 dinamik LLMQ imza payları birleştiriliyor...',
         'Blok doğrulandı ve KRISTA zincirine işlendi!'
       ]
     : [
         'Generating VRF rolling-seed from previous block...',
-        'Electing round committee (11 Miners, 1 Coordinator)...',
-        'Verifying 18 dynamic ASIC-resistant puzzles & 3-permutation VRF (X11KVS/Hamsi/Fugue)...',
-        'Aggregating BLS12-381 & secp256k1 signature shares (supranational/blst)...',
+        'Electing 7+1+3 Dual-Track committee via 4,200:250:10 Fair VRF (≥75% MN floor)...',
+        'Verifying 17 uniform ASIC-resistant puzzles & 4,080 3-permutations (Hamsi/Fugue/Shabal)...',
+        'Aggregating KTDIP3 BLS12-381 dynamic LLMQ signature shares (supranational/blst)...',
         'Block verified and committed to KRISTA chain!'
       ]
 )
@@ -172,13 +172,13 @@ async function copyMescalBytecode() {
 }
 
 // 5. Interactive Tokenomics Calculator
-const calcHeight = ref(2200)
+const calcHeight = ref(5000)
 const heightPresets = [
   { labelTr: 'Genesis (1)', labelEn: 'Genesis (1)', height: 1 },
-  { labelTr: 'Başlangıç (500)', labelEn: 'Bootstrap (500)', height: 500 },
-  { labelTr: 'Model D (2.200)', labelEn: 'Model D (2,200)', height: 2200 },
-  { labelTr: 'Standart (10.000)', labelEn: 'Standard (10,000)', height: 10000 },
-  { labelTr: '2. Çeyrek (269.200)', labelEn: 'Quarter 2 (269,200)', height: 269200 },
+  { labelTr: 'ADAM v1 (500)', labelEn: 'ADAM v1 (500)', height: 500 },
+  { labelTr: 'PoMBL v12 (4.800)', labelEn: 'PoMBL v12 (4,800)', height: 4800 },
+  { labelTr: 'Model D (5.000)', labelEn: 'Model D (5,000)', height: 5000 },
+  { labelTr: '2. Çeyrek (259.202)', labelEn: 'Quarter 2 (259,202)', height: 259202 },
   { labelTr: '1. Yıl (1.051.200)', labelEn: 'Year 1 (1,051,200)', height: 1051200 }
 ]
 
@@ -258,7 +258,7 @@ const chainSpecs = computed(() => {
     },
     {
       label: isTr ? 'Madencilik Algoritmaları' : 'Mining Algorithms',
-      value: isTr ? '18 Dinamik Algoritma + 3\'lü Permütasyon (X11KVS, Hamsi, Fugue, Shabal, Whirlpool, Haval-256...)' : '18 Dynamic Algorithms + 3-Permutation VRF (X11KVS, Hamsi, Fugue, Shabal, Whirlpool, Haval-256...)'
+      value: isTr ? '17 Tek Geçişli + 4.080 3\'lü Permütasyon (Hamsi, Fugue...; X11KVS PoW Kayıt)' : '17 Uniform + 4,080 3-Permutations (Hamsi, Fugue...; X11KVS PoW Reg)'
     },
     {
       label: isTr ? 'Kriptografik İmza ve Eğri' : 'Cryptographic Curve & Signatures',
@@ -279,6 +279,14 @@ const chainSpecs = computed(() => {
     {
       label: isTr ? 'Akıllı Sözleşme Katmanı' : 'Smart Contract Layer',
       value: isTr ? 'MESCAL (Sıfır Gaz Ücretli Deterministik Sandbox)' : 'MESCAL (Zero-Gas Deterministic Sandbox)'
+    },
+    {
+      label: isTr ? 'Protokol ve Çekirdek Sürüm' : 'Protocol & Core Release',
+      value: 'v1.5.9.0 (Proto 70983 • 8 MB / 30s)'
+    },
+    {
+      label: isTr ? 'Adres Ön Eki ve DNS Seeder' : 'Address Prefix & DNS Seeder',
+      value: 'KT / kt • P2P 27999 • seeder.kristalteknoloji.com'
     }
   ]
 })
@@ -299,7 +307,7 @@ const researchPapers = computed(() => {
     },
     {
       code: 'DOC-02',
-      badge: 'VRF + 18 ALGO',
+      badge: 'VRF + 17 ALGO',
       accent: 'coral',
       title: isTr ? 'ADAM Konsensüs Protokolü' : 'ADAM Consensus Specification',
       desc: isTr
@@ -333,8 +341,8 @@ const researchPapers = computed(() => {
       accent: 'cobalt',
       title: isTr ? 'Token Ekonomisi Çalışması' : 'Tokenomics & Model D Study',
       desc: isTr
-        ? '%35 pasif Masternode, %40 doğrulayıcı komitesi (%20 MN + %8 Coin-Lock + %12 PoW), %15 blok üreticisi, %10 aktif quorum ve %50 sahipsiz koltuk yakımı.'
-        : 'Economic modeling of the 35% Masternode, 40% Validator Committee, 15% Producer, 10% Quorum split and 50% unclaimed-seat burn.',
+        ? '%35 pasif MN, %40 eşit doğrulayıcı komitesi (%40/11), %15 üretici (%12 PoS+%3 Koord.), %10 imzacı-odaklı LLMQ ve 50/50 yakım/hazine.'
+        : 'Equal-pay Model D: 35% MN, 40% committee (40%/11 per seat), 15% producer (12%+3%), 10% signer-only LLMQ, and 50/50 burn/treasury.',
       href: `${base}/${isTr ? 'Tokenomics_Study_TR.md' : 'Tokenomics_Study.md'}`
     },
     {
@@ -343,8 +351,8 @@ const researchPapers = computed(() => {
       accent: 'coral',
       title: isTr ? 'Hardcap ve Emisyon Analizi' : 'Hardcap & Emission Analysis',
       desc: isTr
-        ? '210 milyon KRISTA maksimum arz sınırı ve 90 günde bir %1.9 geometrik azalma eğrisi simülasyonu.'
-        : 'Long-term supply curve verification proving the strict 210M hard cap and 1.9% quarterly geometric decay.',
+        ? '210 milyon KRISTA maksimum arz sınırı ve 90 günde bir %2.15 geometrik azalma eğrisi simülasyonu.'
+        : 'Long-term supply curve verification proving the strict 210M hard cap and 2.15% quarterly geometric decay.',
       href: `${base}/${isTr ? 'Hardcap_Analysis_TR.md' : 'Hardcap_Analysis.md'}`
     },
     {
@@ -353,8 +361,8 @@ const researchPapers = computed(() => {
       accent: 'cobalt',
       title: isTr ? 'Madenci Kaydı Rehberi' : 'Miner Registration Guide',
       desc: isTr
-        ? 'Cüzdan içi 250 KRISTA Coin-Lock, 10 KRISTA PoW-Lock (2.900 blok kilitli) ve Zero-Coin Açık PoW kayıt adımları.'
-        : 'Step-by-step operator guide for 250 KRISTA Coin-Lock, 10 KRISTA PoW-Lock (2,900 blocks), and Zero-Coin Open PoW registration.',
+        ? '250 KRISTA Coin-Lock, 10 KRISTA PoW-Lock (2.880 blok CLTV), ve Blok 2.500+ kalıcı 0 KRISTA Açık PoW kayıt adımları.'
+        : 'Step-by-step operator guide for 250 KRISTA Coin-Lock, 10 KRISTA PoW-Lock (2,880-block CLTV), and Block 2,500+ 0 KRISTA Open PoW.',
       href: `${base}/${isTr ? 'Miner_Registration_TR.md' : 'Miner_Registration.md'}`
     },
     {
@@ -366,6 +374,46 @@ const researchPapers = computed(() => {
         ? 'Konsensüs kuralları, kriptografik doğrulama, ağ katmanı ve akıllı sözleşme güvenlik incelemesi.'
         : 'Comprehensive security review of consensus rules, BLST verification, P2P hardening, and MESCAL safety.',
       href: `${base}/${isTr ? 'Security_Audit_TR.md' : 'Security_Audit.md'}`
+    },
+    {
+      code: 'DOC-09',
+      badge: 'SYBIL + VRF',
+      accent: 'cobalt',
+      title: isTr ? 'ADAM Güvenlik Analizi' : 'ADAM Security Analysis',
+      desc: isTr
+        ? '4.200:250:10 Adil Karekök VRF (≥%75 MN tabanı), 1-koltuk Coin-Lock, 240-anahtar 15-bit HashX11KVS Sybil savunması ve canlılık garantileri.'
+        : 'Threat model covering 4,200:250:10 Fair VRF (≥75% MN floor), 1-seat Coin-Lock, 240-key 15-bit HashX11KVS Sybil defense, and liveness.',
+      href: `${base}/${isTr ? 'ADAM_Security_Analysis_TR.md' : 'ADAM_Security_Analysis.md'}`
+    },
+    {
+      code: 'DOC-10',
+      badge: 'MPA / POMBL',
+      accent: 'coral',
+      title: isTr ? 'MPA ve PoMBL Konsensüsü' : 'MPA & PoMBL Consensus',
+      desc: isTr
+        ? 'Çoklu Kanıt Algoritması (MPA), 3’lü permütasyon zorluk ağırlıkları ve ikili imza (PoMBL) doğrulama kuralları.'
+        : 'Multi-Proof Algorithm (MPA), 3-permutation difficulty weights, and dual-signature (PoMBL) block verification rules.',
+      href: `${base}/${isTr ? 'MPA_Consensus_TR.md' : 'MPA_Consensus.md'}`
+    },
+    {
+      code: 'DOC-11',
+      badge: 'KTIP 01–14',
+      accent: 'cobalt',
+      title: isTr ? 'KristaTech İyileştirme Önerileri (KTIP)' : 'KristaTech Improvement Proposals (KTIPs)',
+      desc: isTr
+        ? 'KTDIP3 deterministik MN, 4.200:250:10 Adil VRF, Dual-Track kotalar, 8 MB, MESCAL Taproot ve 3/5–8/15 dinamik LLMQ hazinesi.'
+        : 'Formal specs for KTDIP3 deterministic MNs, 4,200:250:10 Fair VRF, 8 MB, MESCAL Taproot, and 3/5–8/15 dynamic LLMQ treasury.',
+      href: `${base}/ktips/${isTr ? 'KTIP-0009_Miner_Registration_Dual_Track_TR.md' : 'KTIP-0009_Miner_Registration_Dual_Track.md'}`
+    },
+    {
+      code: 'DOC-12',
+      badge: 'BENCHMARK',
+      accent: 'coral',
+      title: isTr ? 'KRISTA vs DASH Karşılaştırması' : 'KRISTA vs DASH Comparison',
+      desc: isTr
+        ? 'Konsensüs, LLMQ quorum yapısı, akıllı sözleşmeler ve Model D token ekonomisinin mimari karşılaştırması.'
+        : 'Architectural comparison of cooperative consensus, dynamic LLMQs, MESCAL smart contracts, and Model D economics.',
+      href: `${base}/${isTr ? 'KRISTA%20vs%20DASH_TR.md' : 'KRISTA%20vs%20DASH.md'}`
     }
   ]
 })
@@ -397,7 +445,7 @@ const researchPapers = computed(() => {
             </span>
             <span class="hidden sm:inline text-cobalt-200 dark:text-slate-700">•</span>
             <span class="hidden sm:inline text-xs font-mono text-slate-500 dark:text-slate-400">
-              Core v1.5.7.0
+              Core v1.5.9.0
             </span>
           </div>
 
@@ -405,12 +453,12 @@ const researchPapers = computed(() => {
           <h1 class="hero-fluid-title font-extrabold tracking-tight text-slate-800 dark:text-white leading-[1.14]">
             <span v-if="locale === 'tr'">
               Güvenli, Huzurlu ve Kurumsal
-              <span class="brand-gradient-text">Kooperatif Konsensüs</span>
+              <span class="text-cobalt-600 dark:text-cobalt-400">Kooperatif Konsensüs</span>
               Altyapısı
             </span>
             <span v-else>
               Calm, Secure &amp; Institutional
-              <span class="brand-gradient-text">Cooperative Consensus</span>
+              <span class="text-cobalt-600 dark:text-cobalt-400">Cooperative Consensus</span>
               Infrastructure
             </span>
           </h1>
@@ -466,8 +514,8 @@ const researchPapers = computed(() => {
               <span class="text-xs text-slate-500 dark:text-slate-400">{{ locale === 'tr' ? 'Ön Madencilik (Adil)' : 'Zero Premine' }}</span>
             </div>
             <div class="px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-900/75 border border-cobalt-200/60 dark:border-slate-800">
-              <span class="block text-xs font-mono font-bold text-coral-600 dark:text-coral-300">18 ALGO</span>
-              <span class="text-xs text-slate-500 dark:text-slate-400">{{ locale === 'tr' ? 'ASIC-Dirençli VRF' : 'ASIC-Resistant VRF' }}</span>
+              <span class="block text-xs font-mono font-bold text-coral-600 dark:text-coral-300">17 ALGO</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">{{ locale === 'tr' ? '4.080 3-Permütasyon' : '4,080 3-Permutations' }}</span>
             </div>
             <div class="px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-900/75 border border-cobalt-200/60 dark:border-slate-800">
               <span class="block text-xs font-mono font-bold text-cobalt-700 dark:text-cobalt-300">BLST QUORUM</span>
@@ -544,7 +592,7 @@ const researchPapers = computed(() => {
                     </div>
                   </div>
                   <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-coral-700 dark:text-coral-300 border border-coral-200/70 dark:border-slate-700 shrink-0">
-                    Block 2,000+
+                    Block 5,000+
                   </span>
                 </div>
 
@@ -610,7 +658,7 @@ const researchPapers = computed(() => {
             {{ masternodesCount.toLocaleString() }}
           </div>
           <p class="text-xs text-cobalt-700 dark:text-cobalt-300 font-semibold mt-2">
-            {{ locale === 'tr' ? '4.200 KRISTA Teminat • %35 Pasif + %20 Komite + %10 Quorum' : '4,200 KRISTA Collateral • 35% Passive + 20% Committee + 10% Quorum' }}
+            {{ locale === 'tr' ? '4.200 KRISTA • %35 Pasif + %25,45 Eşit + %10 LLMQ • KTDIP3' : '4,200 KRISTA • 35% Passive + 25.45% Equal + 10% LLMQ • KTDIP3' }}
           </p>
         </div>
 
@@ -667,10 +715,10 @@ const researchPapers = computed(() => {
             </span>
           </div>
           <div class="text-3xl font-extrabold font-mono text-slate-800 dark:text-white">
-            18 <span class="text-base font-bold text-slate-400">ALGO + BLST</span>
+            17 <span class="text-base font-bold text-slate-400">ALGO + BLST</span>
           </div>
           <p class="text-xs text-coral-600 dark:text-coral-300 font-semibold mt-2">
-            {{ locale === 'tr' ? 'X11KVS + VRF + BLS12-381 Eşik İmzası' : 'X11KVS + VRF + BLS12-381 Threshold Sig' }}
+            {{ locale === 'tr' ? '17 Algoritma (4.080 3-Perm) + KTDIP3 LLMQ' : '17 Uniform Algo (4,080 3-Perm) + KTDIP3 LLMQ' }}
           </p>
         </div>
       </div>
@@ -717,12 +765,12 @@ const researchPapers = computed(() => {
               {{ t('adamDesc') }}
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">X11KVS</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">Haval-256</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">Hamsi</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">Fugue</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">Shabal</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">Whirlpool</span>
-              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300 font-semibold">+13 Dynamic</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300 font-semibold">+12 Uniform</span>
             </div>
           </div>
 
@@ -1002,8 +1050,8 @@ const researchPapers = computed(() => {
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {{ locale === 'tr'
-                  ? 'Ağ yönetişimi, LLMQ quorum imzaları ve doğrulayıcı komite hizmetlerini yürütür. Model D kapsamında %35 pasif + %20 MN doğrulayıcı komitesi (7 koltuk ~%2.86) + %10 aktif LLMQ quorum payını alır.'
-                  : 'Provides LLMQ quorum verification and committee validation. Receives 35% Passive Payee share + 20% MN Validator Committee share (7 seats ~2.86%) + 10% Active LLMQ Quorum share under Model D.' }}
+                  ? 'KTDIP3 deterministik kimlik, LLMQ quorum imzaları ve doğrulayıcı komite hizmetlerini yürütür. Model D kapsamında %35 pasif + %25,45 (7 × %3,64) Eşit Ücretli Komite + %10 Yalnızca İmzacı LLMQ + PoM 1.25x alır.'
+                  : 'Provides KTDIP3 deterministic validation, dynamic LLMQ quorum signing, and committee duties. Receives 35% Passive Payee + 25.45% (7 × 3.64%) Equal-Pay Committee + 10% Signer-Only LLMQ + PoM 1.25x under Model D.' }}
               </p>
             </div>
 
@@ -1014,21 +1062,21 @@ const researchPapers = computed(() => {
                   {{ locale === 'tr' ? '2. Coin-Lock ve Açık PoW Madencileri' : '2. Coin-Lock & Open PoW Miners' }}
                 </span>
                 <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-900 text-coral-600 dark:text-coral-300 border border-coral-200/70 dark:border-slate-700">
-                  250 / 10 KRISTA • 2,900 {{ locale === 'tr' ? 'Blok' : 'Blocks' }}
+                  250 / 10 / 0 KRISTA • 2,880 {{ locale === 'tr' ? 'Blok CLTV' : 'CLTV' }}
                 </span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {{ locale === 'tr'
-                  ? '250 KRISTA Coin-Lock (%8 izole özel koltuk) veya 10 KRISTA PoW-Lock / Zero-Coin Açık PoW (240 blok kira, %12 açık koltuk, 3x%4) ve 65:16:4 Karekök Koordinatör VRF ile ADAM turlarına ve dahili 1-Click CPU/GPU madenciliğine katılır.'
-                  : 'Participates via 250 KRISTA Coin-Lock (8% strictly isolated seat) or 10 KRISTA PoW-Lock / Zero-Coin Open PoW (240-block lease, 12% open seats, 3x4%) with 65:16:4 Quadratic Coordinator VRF and built-in 1-Click GUI & external CPU/GPU mining.' }}
+                  ? 'Eşit Paylaşımlı %40/11 (~%3,64/koltuk) havuzunda 1 Coin-Lock (250 KRISTA), 2 Fonlu 10 KRISTA PoW-Lock ve Blok 2.500+ kalıcı 1 adet 0 KRISTA Açık PoW (240 anahtar 15-bit HashX11KVS) ile 4.200:250:10 Adil VRF (≥%75 MN) katılımcısıdır.'
+                  : 'Shares the Equal-Pay 40%/11 (~3.64%/seat) committee via 1 Coin-Lock (250 KRISTA), 2 Funded 10 KRISTA PoW-Lock, and 1 permanent Block 2,500+ 0 KRISTA Open-Entry PoW seat (240-key 15-bit HashX11KVS) under 4,200:250:10 Fair VRF (≥75% MN floor).' }}
               </p>
             </div>
 
-            <!-- Tier 3: PoS Staker & Active PoB -->
+            <!-- Tier 3: PoS Staker & Active PoM / PoL / PoB -->
             <div class="tonal-panel p-5 rounded-2xl border-l-4 border-l-cobalt-600 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-extrabold text-base text-slate-800 dark:text-white">
-                  {{ locale === 'tr' ? '3. PoS Staker ve Aktif PoB' : '3. PoS Staker & Active PoB' }}
+                  {{ locale === 'tr' ? '3. PoS Staker (PoM 1.25x, PoL 3x, PoB 6x)' : '3. PoS Staker (PoM 1.25x, PoL 3x, PoB 6x)' }}
                 </span>
                 <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-900 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200/70 dark:border-slate-700">
                   {{ locale === 'tr' ? 'Blok 200+ Aktif' : 'Active Block 200+' }}
@@ -1036,8 +1084,8 @@ const researchPapers = computed(() => {
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {{ locale === 'tr'
-                  ? '200. bloktan itibaren enerji verimli Hisse Kanıtı (PoS), PoBLS çekilişleri ve 3.0x\'e kadar Aktif Yakım Kanıtı (PoB) staking çarpanıyla %15 Blok Üreticisi ödül havuzuna katılır.'
-                  : 'Participates in energy-efficient Proof of Stake (PoS), PoBLS lottery, and up to 3.0x Active Proof-of-Burn (PoB) staking multiplier for the 15% Block Producer pool starting at Block 200.' }}
+                  ? 'Blok 200+ aktif (%20 + %5 Pre-Model D; Model D\'de %12 Staker + %100 ücret + %3 Koord.; PoM 1.25x, PoL 3x, PoB 6x çarpanları; Blok 5.001+ 600 onay derinliği).'
+                  : 'Active from Block 200 (20%+5% Pre-Model D; 12% Staker + 100% fees + 3% Coord in Model D) with PoM 1.25x, PoL 3x & PoB 6x weights and 600-conf maturity from Block 5,001.' }}
               </p>
             </div>
           </div>
@@ -1071,8 +1119,8 @@ const researchPapers = computed(() => {
             </h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {{ locale === 'tr'
-                ? 'KRISTA, 210 Milyon maksimum arz sınırı ve 10.000. bloktan itibaren her 259.200 blokta (~90 gün) %1.9 geometrik azalma uygulayan öngörülebilir bir emisyon modeline sahiptir.'
-                : 'KRISTA enforces a strict 210M maximum supply cap with a predictable 1.9% geometric decay every 259,200 blocks (~90 days) starting at Block 10,000.' }}
+                ? 'KRISTA, 210 Milyon maksimum arz sınırı ve 2. bloktan itibaren 17 KRISTA ödülle başlayıp her 259.200 blokta (~90 gün) %2.15 geometrik azalma uygulayan öngörülebilir bir emisyon modeline sahiptir.'
+                : 'KRISTA enforces a strict 210M maximum supply cap starting at 17 KRISTA from Block 2 with a predictable 2.15% geometric decay every 259,200 blocks (~90 days).' }}
             </p>
           </div>
 
@@ -1086,17 +1134,13 @@ const researchPapers = computed(() => {
               <dd class="font-mono font-bold text-coral-600 dark:text-coral-300">0 KRISTA (No Premine)</dd>
             </div>
             <div class="flex items-center justify-between">
-              <dt class="text-slate-500 dark:text-slate-400">{{ locale === 'tr' ? 'Başlangıç Ödülü (Blok 2–9.999):' : 'Bootstrap Subsidy (Blocks 2–9,999):' }}</dt>
-              <dd class="font-mono font-bold text-slate-800 dark:text-white">40 → 30 → 20 KRISTA</dd>
-            </div>
-            <div class="flex items-center justify-between">
-              <dt class="text-slate-500 dark:text-slate-400">{{ locale === 'tr' ? 'Standart Ödül (Blok 10.000+):' : 'Standard Subsidy (Block 10,000+):' }}</dt>
-              <dd class="font-mono font-bold text-slate-800 dark:text-white">15.0 KRISTA</dd>
+              <dt class="text-slate-500 dark:text-slate-400">{{ locale === 'tr' ? 'Başlangıç Blok Ödülü (Blok 2+):' : 'Base Block Reward (Block 2+):' }}</dt>
+              <dd class="font-mono font-bold text-slate-800 dark:text-white">17.0 KRISTA</dd>
             </div>
             <div class="flex items-center justify-between">
               <dt class="text-slate-500 dark:text-slate-400">{{ locale === 'tr' ? 'Çeyreklik Azalma Oranı:' : 'Quarterly Decay Rate:' }}</dt>
               <dd class="font-mono font-bold text-cobalt-700 dark:text-cobalt-300">
-                {{ locale === 'tr' ? '90 Günde Bir %1.9' : '1.9% Every 90 Days' }}
+                {{ locale === 'tr' ? '90 Günde Bir %2.15' : '2.15% Every 90 Days' }}
               </dd>
             </div>
           </dl>
@@ -1108,8 +1152,8 @@ const researchPapers = computed(() => {
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {{ locale === 'tr'
-                ? 'Geliştirici Hazine Fonu (%7.0) ayrıldıktan sonra kalan %93.0 net ödül havuzu Blok 200–2.199 arasında %60 Üretici / %40 Aktif Komite, Blok 2.200+ Model D kapsamında ise %35 / %40 / %15 / %10 oranlarıyla dağıtılır; sahipsiz komite koltuklarının %50\'si otomatik yakılır.'
-                : 'After the mandatory Developer Fund (7.0%), the uniform 93.0% net pool is split 60% Producer / 40% Active Committee in Blocks 200–2,199 and 35% / 40% / 15% / 10% via Model D from Block 2,200+, with 50% of unclaimed committee seats permanently burned.' }}
+                ? 'Geliştirici Hazine Fonu (%7.0) ayrıldıktan sonra kalan %93.0 net havuz Blok 200–4.999 arasında %25 Üretici (%20 Staker + %5 Koord.) / %75 Aktif Komite (koltuk başı eşit), Blok 5.000+ Model D kapsamında ise %35 / %40 (40/11 eşit) / %15 (%12+%3) / %10 (yalnızca aktif LLMQ imzacıları) oranlarıyla dağıtılır; sahipsiz koltukların %50\'si yakılır, %50\'si hazineye aktarılır.'
+                : 'After the mandatory Developer Fund (7.0%), the uniform 93.0% net pool is split 25% Producer (20% Staker + 5% Coord) / 75% Equal Committee in Blocks 200–4,999, and 35% / 40% (40/11 equal per seat) / 15% (12%+3%) / 10% (signer-only dynamic LLMQ) under Model D from Block 5,000+, with unclaimed seats split 50% burned / 50% Treasury.' }}
             </p>
           </div>
         </div>
@@ -1284,7 +1328,7 @@ const researchPapers = computed(() => {
             </p>
           </div>
           <div class="pt-4 mt-6 border-t border-cobalt-200/50 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>X11KVS + MESCAL</span>
+            <span>X11KVS + MESCAL + KTDIP3</span>
             <span class="text-cobalt-600 dark:text-cobalt-400 font-bold">100%</span>
           </div>
         </div>
@@ -1316,7 +1360,7 @@ const researchPapers = computed(() => {
             </p>
           </div>
           <div class="pt-4 mt-6 border-t border-cobalt-200/50 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>PoS + ADAM VRF</span>
+            <span>PoS + ADAM 25/75 VRF</span>
             <span class="text-cobalt-600 dark:text-cobalt-400 font-bold">
               {{ currentBlock >= 200 ? '100%' : `${Math.floor((currentBlock / 200) * 100)}%` }}
             </span>
@@ -1326,20 +1370,20 @@ const researchPapers = computed(() => {
         <!-- Phase 3 -->
         <div
           class="protocol-card rounded-3xl p-6 flex flex-col justify-between border-t-4"
-          :class="currentBlock >= 2000 ? 'border-t-[#7695CD]' : 'border-t-[#F5897C]'"
+          :class="currentBlock >= 4800 ? 'border-t-[#7695CD]' : 'border-t-[#F5897C]'"
         >
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300">
-                BLOCK 2,000
+                BLOCK 4,800
               </span>
               <span
                 class="text-xs font-bold px-2.5 py-0.5 rounded-full border"
-                :class="currentBlock >= 2000
+                :class="currentBlock >= 4800
                   ? 'bg-cobalt-400/15 text-cobalt-700 dark:text-cobalt-300 border-cobalt-400/30'
                   : 'bg-coral-400/15 text-coral-700 dark:text-coral-300 border-coral-400/30'"
               >
-                {{ currentBlock >= 2000 ? (locale === 'tr' ? 'Aktif' : 'Active') : (locale === 'tr' ? 'Sıradaki' : 'Next Phase') }}
+                {{ currentBlock >= 4800 ? (locale === 'tr' ? 'Aktif' : 'Active') : (locale === 'tr' ? 'Sıradaki' : 'Next Phase') }}
               </span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-800 dark:text-white">
@@ -1350,9 +1394,9 @@ const researchPapers = computed(() => {
             </p>
           </div>
           <div class="pt-4 mt-6 border-t border-cobalt-200/50 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>BLST BLS12-381</span>
+            <span>17-Algo 3-Perm • v12</span>
             <span class="text-coral-600 dark:text-coral-400 font-bold">
-              {{ currentBlock >= 2000 ? '100%' : `${Math.min(99, Math.floor((currentBlock / 2000) * 100))}%` }}
+              {{ currentBlock >= 4800 ? '100%' : `${Math.min(99, Math.floor((currentBlock / 4800) * 100))}%` }}
             </span>
           </div>
         </div>
@@ -1360,20 +1404,20 @@ const researchPapers = computed(() => {
         <!-- Phase 4 -->
         <div
           class="protocol-card rounded-3xl p-6 flex flex-col justify-between border-t-4"
-          :class="currentBlock >= 2200 ? 'border-t-[#7695CD]' : 'border-t-cobalt-300 dark:border-t-slate-700'"
+          :class="currentBlock >= 5000 ? 'border-t-[#7695CD]' : 'border-t-cobalt-300 dark:border-t-slate-700'"
         >
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-cobalt-400/15 text-cobalt-700 dark:text-cobalt-300">
-                BLOCK 2,200
+                BLOCK 5,000
               </span>
               <span
                 class="text-xs font-bold px-2.5 py-0.5 rounded-full border"
-                :class="currentBlock >= 2200
+                :class="currentBlock >= 5000
                   ? 'bg-cobalt-400/15 text-cobalt-700 dark:text-cobalt-300 border-cobalt-400/30'
                   : 'bg-cobalt-50 dark:bg-slate-800 text-cobalt-700 dark:text-slate-300 border-cobalt-200 dark:border-slate-700'"
               >
-                {{ currentBlock >= 2200 ? (locale === 'tr' ? 'Aktif' : 'Active') : (locale === 'tr' ? 'Planlanan' : 'Scheduled') }}
+                {{ currentBlock >= 5000 ? (locale === 'tr' ? 'Aktif' : 'Active') : (locale === 'tr' ? 'Planlanan' : 'Scheduled') }}
               </span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-800 dark:text-white">
@@ -1386,7 +1430,7 @@ const researchPapers = computed(() => {
           <div class="pt-4 mt-6 border-t border-cobalt-200/50 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
             <span>35 / 40 / 15 / 10</span>
             <span class="text-cobalt-600 dark:text-cobalt-400 font-bold">
-              {{ currentBlock >= 2200 ? '100%' : `${Math.min(99, Math.floor((currentBlock / 2200) * 100))}%` }}
+              {{ currentBlock >= 5000 ? '100%' : `${Math.min(99, Math.floor((currentBlock / 5000) * 100))}%` }}
             </span>
           </div>
         </div>

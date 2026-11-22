@@ -266,35 +266,21 @@ html.dark .tonal-panel {
   }
 }
 
-/* Harmonious Brand Gradients & Buttons */
-.brand-gradient-text {
-  background: linear-gradient(120deg var(--in-oklab), #46649e 0%, #7695CD 48%, #e87264 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-html.dark .brand-gradient-text {
-  background: linear-gradient(120deg var(--in-oklab), #a8c2ee 0%, #7695CD 45%, #F5897C 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
+/* Harmonious Brand Accents & Buttons */
 .brand-accent-bar {
-  background: linear-gradient(90deg var(--in-oklab), #7695CD 0%, #b48fa8 50%, #F5897C 100%);
+  background-color: #5b7db8;
 }
 
 .btn-brand-primary {
-  background: linear-gradient(135deg var(--in-oklab), #4a69a4 0%, #6888c3 55%, #e2786b 100%);
+  background-color: #46649e;
   color: #ffffff;
-  box-shadow: 0 8px 22px -6px rgba(91, 125, 184, 0.42);
+  box-shadow: 0 8px 22px -6px rgba(70, 100, 158, 0.36);
   transition: all 0.25s ease;
 }
 
 .btn-brand-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg var(--in-oklab), #3f5d96 0%, #5b7db8 50%, #d8685a 100%);
-  box-shadow: 0 12px 26px -6px rgba(118, 149, 205, 0.52);
+  background-color: #395182;
+  box-shadow: 0 12px 26px -6px rgba(70, 100, 158, 0.46);
   transform: translateY(-1px);
 }
 
@@ -351,10 +337,6 @@ html.dark .brand-gradient-text {
   .protocol-card,
   .tonal-panel {
     border: 1px solid CanvasText;
-  }
-  .brand-gradient-text {
-    color: CanvasText;
-    background: none;
   }
 }
 

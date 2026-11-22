@@ -103,9 +103,21 @@ const documentsList = computed(() => {
       href: `${base}/${isTr ? 'Security_Audit_TR.md' : 'Security_Audit.md'}`
     },
     {
+      id: 'adam-sec',
+      title: isTr ? 'ADAM Güvenlik Analizi' : 'ADAM Security Analysis',
+      badge: 'SYBIL + VRF',
+      href: `${base}/${isTr ? 'ADAM_Security_Analysis_TR.md' : 'ADAM_Security_Analysis.md'}`
+    },
+    {
+      id: 'mpa',
+      title: isTr ? 'MPA ve PoMBL Konsensüsü' : 'MPA & PoMBL Consensus',
+      badge: 'MPA / POMBL',
+      href: `${base}/${isTr ? 'MPA_Consensus_TR.md' : 'MPA_Consensus.md'}`
+    },
+    {
       id: 'releases',
       title: isTr ? 'Sürüm Notları' : 'Release Notes',
-      badge: 'v1.5.7.0',
+      badge: 'v1.5.9.0',
       href: `${base}/release-notes.md`
     }
   ]
@@ -578,10 +590,10 @@ onUnmounted(() => {
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-cobalt-400/15 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-400/30">
-                Core v1.5.7.0
+                Core v1.5.9.0 • Proto 70983
               </span>
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300 border border-coral-400/30">
-                secp256k1 + BLST
+                BLS12-381 + secp256k1
               </span>
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-cobalt-200/70 dark:border-slate-700">
                 210M Max Supply

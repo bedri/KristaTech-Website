@@ -25,7 +25,7 @@ export const FALLBACK_BLOCKCHAIN_STATUS: Readonly<SanitizedBlockchainStatus> = O
   masternodes: {
     enabled: 0
   },
-  totalSupply: 19800
+  totalSupply: 16932
 })
 
 /**
