@@ -69,13 +69,13 @@ const documentsList = computed(() => {
     {
       id: 'pobls',
       title: isTr ? 'PoBLS Konsensüsü' : 'PoBLS Consensus',
-      badge: 'BLST',
+      badge: 'KTDIP3 / BLST',
       href: `${base}/${isTr ? 'PoBLS_Consensus_TR.md' : 'PoBLS_Consensus.md'}`
     },
     {
       id: 'mescal',
-      title: isTr ? 'MESCAL Akıllı Sözleşmeleri' : 'MESCAL Smart Contracts',
-      badge: '0-GAS VM',
+      title: isTr ? 'MESCAL v2 Akıllı Sözleşmeleri' : 'MESCAL v2 Smart Contracts',
+      badge: 'TAPROOT v2',
       href: `${base}/${isTr ? 'MESCAL_TR.md' : 'MESCAL.md'}`
     },
     {
@@ -95,6 +95,12 @@ const documentsList = computed(() => {
       title: isTr ? 'Madenci Kaydı (Coin-Lock & PoW-Lock)' : 'Miner Registration (Coin-Lock & PoW-Lock)',
       badge: '250 / 10 KRISTA',
       href: `${base}/${isTr ? 'Miner_Registration_TR.md' : 'Miner_Registration.md'}`
+    },
+    {
+      id: 'masternode',
+      title: isTr ? 'Masternode Kurulumu (KTDIP3)' : 'Masternode Setup (KTDIP3)',
+      badge: 'KTDIP3 • 4.2K',
+      href: `${base}/${isTr ? 'Masternode_Setup_TR.md' : 'Masternode_Setup.md'}`
     },
     {
       id: 'audit',
@@ -593,10 +599,10 @@ onUnmounted(() => {
                 Core v1.5.9.0 • Proto 70983
               </span>
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300 border border-coral-400/30">
-                BLS12-381 + secp256k1
+                BLS12-381 • BIP324 P2P v2
               </span>
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-cobalt-200/70 dark:border-slate-700">
-                210M Max Supply
+                MESCAL v2 (kt1p) • 210M Cap
               </span>
             </div>
           </div>

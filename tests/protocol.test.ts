@@ -213,15 +213,21 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
         locktime: 2880,
         refundAddress: 'KTNrvQkwv1Yo...CYv'
       })
-      assert.match(escrowCode, /OP_MESCAL_HEADER <version:1> <template:COIN_LOCK_MINER>/)
-      assert.match(escrowCode, /<210000000_KRISTA> OP_DROP/)
+      assert.match(escrowCode, /MESCAL v2 • Taproot P2TR \(kt1p\.\.\. Bech32m\)/)
+      assert.match(escrowCode, /Template: coin-lock-miner • Output: 210000000 KRISTA/)
+      assert.match(escrowCode, /<miner_pubkey_33B> OP_DROP/)
       assert.match(escrowCode, /<2880> OP_CHECKLOCKTIMEVERIFY OP_DROP/)
+      assert.equal(escrowCode.includes('OP_MESCAL_HEADER'), false)
 
       const vestingCode = generateMescalBytecode('vesting')
-      assert.match(vestingCode, /OP_MESCAL_HEADER <version:1> <template:LINEAR_VESTING>/)
+      assert.match(vestingCode, /Template: linear-vesting/)
+      assert.match(vestingCode, /<2880> OP_CHECKSEQUENCEVERIFY OP_DROP/)
+      assert.equal(vestingCode.includes('OP_MESCAL_HEADER'), false)
 
       const tokenCode = generateMescalBytecode('token')
-      assert.match(tokenCode, /OP_MESCAL_HEADER <version:1> <template:HTLC_ATOMIC_SWAP>/)
+      assert.match(tokenCode, /Template: htlc-atomic-swap/)
+      assert.match(tokenCode, /OP_HASH160 <secret_hash_20B> OP_EQUALVERIFY/)
+      assert.equal(tokenCode.includes('OP_MESCAL_HEADER'), false)
     })
   })
 })

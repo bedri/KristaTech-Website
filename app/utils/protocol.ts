@@ -284,14 +284,16 @@ export function generateMescalBytecode(templateInput: unknown, paramsInput: Mesc
   const params = sanitizeMescalParams(paramsInput)
 
   if (template === 'escrow') {
-    return `OP_MESCAL_HEADER <version:1> <template:COIN_LOCK_MINER>
-<${params.amount}_KRISTA> OP_DROP
+    return `# MESCAL v2 • Taproot P2TR (kt1p... Bech32m) / CScript (CMescal)
+# Template: coin-lock-miner • Output: ${params.amount} KRISTA
+<miner_pubkey_33B> OP_DROP
 <${params.locktime}> OP_CHECKLOCKTIMEVERIFY OP_DROP
 OP_DUP OP_HASH160 <"${params.refundAddress}"> OP_EQUALVERIFY OP_CHECKSIG`
   }
 
   if (template === 'vesting') {
-    return `OP_MESCAL_HEADER <version:1> <template:LINEAR_VESTING>
+    return `# MESCAL v2 • Taproot P2TR (kt1p... Bech32m) / CScript (CMescal)
+# Template: linear-vesting (BIP68 CSV + CLTV Refund)
 OP_IF
   <2880> OP_CHECKSEQUENCEVERIFY OP_DROP
   OP_DUP OP_HASH160 <beneficiary_pkh> OP_EQUALVERIFY OP_CHECKSIG
@@ -301,9 +303,10 @@ OP_ELSE
 OP_ENDIF`
   }
 
-  return `OP_MESCAL_HEADER <version:1> <template:HTLC_ATOMIC_SWAP>
+  return `# MESCAL v2 • Taproot P2TR (kt1p... Bech32m) / CScript (CMescal)
+# Template: htlc-atomic-swap (hash-equalverify + CLTV Refund)
 OP_IF
-  OP_SHA256 <secret_hash_32b> OP_EQUALVERIFY
+  OP_HASH160 <secret_hash_20B> OP_EQUALVERIFY
   OP_DUP OP_HASH160 <recipient_pkh> OP_EQUALVERIFY OP_CHECKSIG
 OP_ELSE
   <${params.locktime}> OP_CHECKLOCKTIMEVERIFY OP_DROP

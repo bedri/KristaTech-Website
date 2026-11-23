@@ -67,4 +67,35 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     assert.match(mainCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     assert.match(mainCss, /@supports\s+not\s*\(scrollbar-color:\s*auto\)/)
   })
+
+  it('aligns app templates with Core v1.5.9.0+, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
+    const combinedMarkup = `${appVue}\n${indexVue}`
+    for (const stalePattern of [
+      /karekök/i,
+      /quadratic/i,
+      /65:16:4/,
+      /65:8:2/,
+      /Asset Minting/i,
+      /OP_MESCAL_HEADER/,
+      /v1\.5\.7\.0/,
+      /v1\.5\.8\.0/
+    ]) {
+      assert.doesNotMatch(combinedMarkup, stalePattern, `Markup must not contain stale spec: ${stalePattern}`)
+    }
+
+    for (const requiredTerm of [
+      'v1.5.9.0',
+      'Proto 70983',
+      'ADAM_FAIR_COORD_V4',
+      'BIP324',
+      'kt1p',
+      'wallet.dat',
+      'KTIP 01–14',
+      'PoM 1.25x',
+      'PoL 3x',
+      'PoB 6x'
+    ]) {
+      assert.ok(combinedMarkup.includes(requiredTerm), `Expected required protocol term in markup: ${requiredTerm}`)
+    }
+  })
 })
