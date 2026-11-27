@@ -160,10 +160,16 @@ export function translate(localeInput: unknown, key: string): string {
 }
 
 export function useI18n() {
+  const isHttps =
+    typeof useRequestURL === 'function'
+      ? useRequestURL().protocol === 'https:'
+      : import.meta.client && typeof window !== 'undefined' && window.location.protocol === 'https:'
+
   const rawLocaleCookie = useCookie<string>('kristatech_locale', {
     maxAge: 30 * 24 * 60 * 60, // 30 days
     sameSite: 'lax',
     path: '/',
+    secure: isHttps,
     default: () => {
       if (import.meta.server) {
         const headers = useRequestHeaders(['accept-language'])

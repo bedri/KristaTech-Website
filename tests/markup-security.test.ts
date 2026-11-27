@@ -7,6 +7,7 @@ const rootDir = resolve(import.meta.dirname, '..')
 const appVue = readFileSync(resolve(rootDir, 'app/app.vue'), 'utf8')
 const indexVue = readFileSync(resolve(rootDir, 'app/pages/index.vue'), 'utf8')
 const mainCss = readFileSync(resolve(rootDir, 'app/assets/css/main.css'), 'utf8')
+const nuxtConfig = readFileSync(resolve(rootDir, 'nuxt.config.ts'), 'utf8')
 
 describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app/pages/index.vue)', () => {
   it('contains zero dangerous DOM sinks (v-html, innerHTML, outerHTML, document.write, eval)', () => {
@@ -66,6 +67,17 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     assert.match(mainCss, /#f5897c/i)
     assert.match(mainCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     assert.match(mainCss, /@supports\s+not\s*\(scrollbar-color:\s*auto\)/)
+  })
+
+  it('keeps fonts self-hosted without third-party font imports and gates Nuxt DevTools by explicit opt-in', () => {
+    assert.equal(mainCss.includes('fonts.googleapis.com'), false)
+    assert.equal(mainCss.includes('fonts.gstatic.com'), false)
+    assert.match(nuxtConfig, /NUXT_DEVTOOLS\s*===\s*'true'/)
+  })
+
+  it('uses slot-indexed key on BLS Threshold Lottery committee pills to prevent duplicate-key DOM orphaning', () => {
+    assert.match(indexVue, /v-for="\(node,\s*idx\)\s+in\s+selectedCommittee"\s+[^>]*:key="idx"/)
+    assert.doesNotMatch(indexVue, /v-for="node in selectedCommittee"[\s\S]{0,80}:key="node"/)
   })
 
   it('aligns app templates with Core v1.5.9.0+, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {

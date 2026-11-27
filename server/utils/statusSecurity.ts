@@ -1,12 +1,57 @@
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = Object.freeze({
-  'X-Frame-Options': 'SAMEORIGIN',
+  'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
+  'Permissions-Policy':
+    'accelerometer=(), camera=(), focus-without-user-activation=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
   'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
   'Cross-Origin-Resource-Policy': 'same-origin',
-  'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"
 })
+
+export const HSTS_HEADER_VALUE = 'max-age=31536000; includeSubDomains'
+
+export function isHttpsRequest(forwardedProto?: unknown, isEncryptedSocket = false): boolean {
+  if (isEncryptedSocket === true) {
+    return true
+  }
+  if (typeof forwardedProto === 'string') {
+    const firstProto = forwardedProto.split(',')[0]?.trim().toLowerCase()
+    return firstProto === 'https'
+  }
+  return false
+}
+
+export function normalizeRequestPath(rawPath: unknown): string {
+  if (typeof rawPath !== 'string' || rawPath.trim() === '') {
+    return '/'
+  }
+
+  let pathname = rawPath.split(/[?#]/, 1)[0] ?? ''
+  for (let pass = 0; pass < 2; pass++) {
+    try {
+      const decoded = decodeURIComponent(pathname)
+      if (decoded === pathname) {
+        break
+      }
+      pathname = decoded
+    } catch {
+      break
+    }
+  }
+
+  const collapsed = pathname.replace(/\/{2,}/g, '/').toLowerCase()
+  if (collapsed === '') {
+    return '/'
+  }
+  return collapsed.startsWith('/') ? collapsed : `/${collapsed}`
+}
+
+export function isApiPath(rawPath: unknown): boolean {
+  const normalized = normalizeRequestPath(rawPath)
+  return normalized === '/api' || normalized.startsWith('/api/')
+}
 
 export interface SanitizedBlockchainStatus {
   success: boolean
@@ -37,7 +82,8 @@ export function isAllowedFetchSite(
   secFetchSite: unknown,
   method = 'GET',
   secFetchMode?: unknown,
-  secFetchDest?: unknown
+  secFetchDest?: unknown,
+  allowCrossSiteNavigate = true
 ): boolean {
   if (typeof secFetchSite !== 'string' || secFetchSite.trim() === '') {
     return true
@@ -53,6 +99,7 @@ export function isAllowedFetchSite(
   const dest = typeof secFetchDest === 'string' ? secFetchDest.trim().toLowerCase() : ''
 
   if (
+    allowCrossSiteNavigate &&
     site === 'cross-site' &&
     mode === 'navigate' &&
     normalizedMethod === 'GET' &&
@@ -113,5 +160,46 @@ export function sanitizeUpstreamStatus(raw: unknown): SanitizedBlockchainStatus 
       enabled: toSafeNonNegativeInt(mnRaw.enabled, 0, 1_000_000)
     },
     totalSupply: toSafeNonNegativeInt(record.totalSupply, FALLBACK_BLOCKCHAIN_STATUS.totalSupply, 210_000_000)
+  }
+}
+
+export function createCoalescedStatusCache(
+  fetcher: () => Promise<unknown>,
+  ttlMs = 3000,
+  nowFn: () => number = () => Date.now()
+): () => Promise<SanitizedBlockchainStatus> {
+  let cached: { value: SanitizedBlockchainStatus; expiresAt: number } | null = null
+  let inFlight: Promise<SanitizedBlockchainStatus> | null = null
+
+  return async () => {
+    const now = nowFn()
+    if (cached && now < cached.expiresAt) {
+      return cached.value
+    }
+
+    if (inFlight) {
+      return inFlight
+    }
+
+    inFlight = (async (): Promise<SanitizedBlockchainStatus> => {
+      try {
+        let sanitized: SanitizedBlockchainStatus
+        try {
+          const raw = await fetcher()
+          sanitized = sanitizeUpstreamStatus(raw)
+        } catch {
+          sanitized = sanitizeUpstreamStatus(FALLBACK_BLOCKCHAIN_STATUS)
+        }
+        cached = {
+          value: sanitized,
+          expiresAt: nowFn() + ttlMs
+        }
+        return sanitized
+      } finally {
+        inFlight = null
+      }
+    })()
+
+    return inFlight
   }
 }

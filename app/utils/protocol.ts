@@ -313,3 +313,24 @@ OP_ELSE
   OP_DUP OP_HASH160 <"${params.refundAddress}"> OP_EQUALVERIFY OP_CHECKSIG
 OP_ENDIF`
 }
+
+/**
+ * Draws `count` distinct entries from `candidates` using unbiased Fisher-Yates shuffling.
+ */
+export function drawUniqueCommittee<T>(
+  candidates: readonly T[],
+  count: number,
+  randomFn: () => number = Math.random
+): T[] {
+  const pool = [...new Set(candidates)]
+  const target = Math.max(0, Math.min(Math.floor(count), pool.length))
+  for (let i = pool.length - 1; i > 0; i--) {
+    const raw = randomFn()
+    const unit = Number.isFinite(raw) ? Math.min(0.999999999999, Math.max(0, raw)) : 0
+    const j = Math.floor(unit * (i + 1))
+    const tmp = pool[i]!
+    pool[i] = pool[j]!
+    pool[j] = tmp
+  }
+  return pool.slice(0, target)
+}

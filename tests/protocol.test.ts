@@ -12,6 +12,7 @@ import {
   calculateRewardAmounts,
   sanitizeMescalParams,
   generateMescalBytecode,
+  drawUniqueCommittee,
   MAX_SAFE_BLOCK_HEIGHT,
   MAX_SUPPLY_KRISTA,
   MAX_LOCKTIME_BLOCKS
@@ -228,6 +229,32 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       assert.match(tokenCode, /Template: htlc-atomic-swap/)
       assert.match(tokenCode, /OP_HASH160 <secret_hash_20B> OP_EQUALVERIFY/)
       assert.equal(tokenCode.includes('OP_MESCAL_HEADER'), false)
+    })
+  })
+
+  describe('drawUniqueCommittee', () => {
+    it('draws exact unique committee subset without duplicates or mutating input', () => {
+      const pool = ['NodeA', 'NodeB', 'NodeC', 'NodeD', 'NodeE', 'NodeF']
+      const snapshot = [...pool]
+
+      for (let i = 0; i < 50; i++) {
+        const picked = drawUniqueCommittee(pool, 3)
+        assert.equal(picked.length, 3)
+        assert.equal(new Set(picked).size, 3)
+      }
+
+      const deterministic = drawUniqueCommittee(pool, 3, () => 0)
+      assert.equal(deterministic.length, 3)
+      assert.equal(new Set(deterministic).size, 3)
+      assert.deepEqual(pool, snapshot)
+    })
+
+    it('deduplicates repeated candidates and clamps count bounds safely', () => {
+      assert.deepEqual(drawUniqueCommittee(['A', 'B', 'A', 'C'], 0), [])
+      assert.deepEqual(drawUniqueCommittee(['A', 'B', 'A', 'C'], -2), [])
+      const allUnique = drawUniqueCommittee(['A', 'B', 'A', 'C', 'B'], 10)
+      assert.equal(allUnique.length, 3)
+      assert.equal(new Set(allUnique).size, 3)
     })
   })
 })

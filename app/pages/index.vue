@@ -7,6 +7,7 @@ import {
   calculateEmissionEpochLabel,
   calculateModelDSplits,
   calculateRewardAmounts,
+  drawUniqueCommittee,
   generateMescalBytecode,
   sanitizeBlockHeight,
   MASTERNODE_COLLATERAL
@@ -43,21 +44,38 @@ let consensusTimeout = null
 let lotteryInterval = null
 let copyTimeout = null
 
-onMounted(() => {
-  statusPollTimer = setInterval(async () => {
-    try {
-      await refresh()
-      if (statusData.value?.success && typeof statusData.value?.height === 'number') {
-        currentBlock.value = sanitizeBlockHeight(statusData.value.height, currentBlock.value)
-      }
-    } catch (e) {
-      console.error('Error refreshing block status:', e)
+async function pollStatus() {
+  if (typeof document !== 'undefined' && document.hidden) {
+    return
+  }
+  try {
+    await refresh()
+    if (statusData.value?.success && typeof statusData.value?.height === 'number') {
+      currentBlock.value = sanitizeBlockHeight(statusData.value.height, currentBlock.value)
     }
-  }, 5000)
+  } catch (e) {
+    console.error('Error refreshing block status:', e)
+  }
+}
+
+function handleVisibilityChange() {
+  if (typeof document !== 'undefined' && !document.hidden) {
+    void pollStatus()
+  }
+}
+
+onMounted(() => {
+  statusPollTimer = setInterval(pollStatus, 5000)
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+  }
 })
 
 onUnmounted(() => {
   if (statusPollTimer) clearInterval(statusPollTimer)
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('visibilitychange', handleVisibilityChange)
+  }
   if (consensusInterval) clearInterval(consensusInterval)
   if (consensusTimeout) clearTimeout(consensusTimeout)
   if (lotteryInterval) clearInterval(lotteryInterval)
@@ -127,16 +145,12 @@ function runLottery() {
   isLotteryRunning.value = true
   let counter = 0
   lotteryInterval = setInterval(() => {
-    selectedCommittee.value = Array.from(
-      { length: 3 },
-      () => candidates[Math.floor(Math.random() * candidates.length)]
-    )
+    selectedCommittee.value = drawUniqueCommittee(candidates, 3)
     counter++
     if (counter > 10) {
       clearInterval(lotteryInterval)
       lotteryInterval = null
-      const shuffled = [...candidates].sort(() => 0.5 - Math.random())
-      selectedCommittee.value = shuffled.slice(0, 3)
+      selectedCommittee.value = drawUniqueCommittee(candidates, 3)
       isLotteryRunning.value = false
     }
   }, 90)
@@ -862,8 +876,8 @@ const researchPapers = computed(() => {
 
             <div class="bg-white/90 dark:bg-slate-900/90 rounded-xl p-3 min-h-[60px] flex flex-wrap items-center justify-center gap-1.5 border border-cobalt-200/70 dark:border-slate-800">
               <span
-                v-for="node in selectedCommittee"
-                :key="node"
+                v-for="(node, idx) in selectedCommittee"
+                :key="idx"
                 class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-cobalt-400/15 border border-cobalt-400/35 text-cobalt-800 dark:text-cobalt-200"
               >
                 {{ node }}

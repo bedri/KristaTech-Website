@@ -5,10 +5,16 @@ import { sanitizeTheme, sanitizeLocale } from '~/utils/protocol'
 
 const { locale, setLocale, t } = useI18n()
 
+const isHttps =
+  typeof useRequestURL === 'function'
+    ? useRequestURL().protocol === 'https:'
+    : import.meta.client && typeof window !== 'undefined' && window.location.protocol === 'https:'
+
 const themeCookie = useCookie('kristatech_theme', {
   maxAge: 365 * 24 * 60 * 60,
   sameSite: 'lax',
   path: '/',
+  secure: isHttps,
   default: () => 'light'
 })
 
