@@ -332,6 +332,51 @@ html.dark .tonal-panel {
   }
 }
 
+/* On-demand technical disclosure for non-tech clarity */
+.mescal-code-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.mescal-code-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mescal-disclosure-icon {
+  flex-shrink: 0;
+  rotate: -90deg;
+}
+
+.mescal-code-details[open] > summary .mescal-disclosure-icon {
+  rotate: 0deg;
+}
+
+.mescal-code-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.mescal-code-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mescal-disclosure-icon {
+    transition: rotate 0.2s ease;
+  }
+
+  .mescal-code-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
 @media (forced-colors: active) {
   .protocol-card,
   .tonal-panel {
@@ -345,7 +390,8 @@ html.dark .tonal-panel {
   }
   .protocol-card,
   .btn-brand-primary,
-  .pulse-indicator {
+  .pulse-indicator,
+  .mescal-disclosure-icon {
     transition: none !important;
     animation: none !important;
   }

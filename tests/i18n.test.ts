@@ -37,20 +37,59 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.equal(translate('__proto__', 'brandName'), 'KRISTA')
   })
 
-  it('aligns bilingual protocol copy with Core v1.5.9.0, UPGRADE_FAIRNESS, KTDIP3, BIP324 & MESCAL v2', () => {
-    assert.ok(translations.en.adamDesc.includes('ADAM_FAIR_COORD_V4'))
+  it('aligns bilingual protocol copy with Balanced Model D, Hardening V4, KTDIP3, BIP324 & MESCAL v2', () => {
+    assert.ok(translations.en.adamBadge.includes('8+2+3+2 Dual-Track (15 Seats)'))
+    assert.ok(translations.tr.adamBadge.includes('8+2+3+2 Çift Kulvar (15 Koltuk)'))
+
+    assert.ok(translations.en.adamDesc.includes('ADAM_FAIR_COORD_V5'))
+    assert.ok(translations.en.adamDesc.includes('>=55%'))
+    assert.ok(translations.en.adamDesc.includes('15-seat'))
+    assert.ok(translations.en.adamDesc.includes('8 Masternodes'))
+    assert.ok(translations.en.adamDesc.includes('ADAM_VRF_KEY_MATURITY=100'))
+    assert.ok(translations.en.adamDesc.includes('POWLKv4'))
+    assert.ok(translations.en.adamDesc.includes('SYBILV4'))
     assert.ok(translations.en.adamDesc.includes('Proportional'))
     assert.ok(translations.en.adamDesc.includes('4,080'))
-    assert.ok(translations.tr.adamDesc.includes('ADAM_FAIR_COORD_V4'))
+
+    assert.ok(translations.tr.adamDesc.includes('ADAM_FAIR_COORD_V5'))
+    assert.ok(translations.tr.adamDesc.includes('>=%55'))
+    assert.ok(translations.tr.adamDesc.includes('15 koltuklu'))
+    assert.ok(translations.tr.adamDesc.includes('8 Masternode'))
+    assert.ok(translations.tr.adamDesc.includes('ADAM_VRF_KEY_MATURITY=100'))
+    assert.ok(translations.tr.adamDesc.includes('POWLKv4'))
+    assert.ok(translations.tr.adamDesc.includes('SYBILV4'))
     assert.ok(translations.tr.adamDesc.includes('Orantılı'))
     assert.ok(translations.tr.adamDesc.includes('4.080'))
 
     assert.ok(translations.en.poblsDesc.includes('KTDIP3'))
     assert.ok(translations.en.poblsDesc.includes('wallet.dat'))
     assert.ok(translations.en.poblsDesc.includes('BIP324'))
+    assert.ok(translations.en.poblsDesc.includes('4-of-5'))
+    assert.ok(translations.en.poblsDesc.includes('11-of-15'))
+    assert.ok(translations.en.poblsDesc.includes('UPGRADE_HARDENING_V4'))
+    assert.ok(translations.en.poblsDesc.includes('45s'))
+    assert.ok(translations.en.poblsDesc.includes('V4 M-4 PoSe'))
+
     assert.ok(translations.tr.poblsDesc.includes('KTDIP3'))
     assert.ok(translations.tr.poblsDesc.includes('wallet.dat'))
     assert.ok(translations.tr.poblsDesc.includes('BIP324'))
+    assert.ok(translations.tr.poblsDesc.includes('4-of-5'))
+    assert.ok(translations.tr.poblsDesc.includes('11-of-15'))
+    assert.ok(translations.tr.poblsDesc.includes('UPGRADE_HARDENING_V4'))
+    assert.ok(translations.tr.poblsDesc.includes('45 sn'))
+    assert.ok(translations.tr.poblsDesc.includes('V4 M-4 PoSe'))
+
+    assert.ok(translations.en.masternodeReward.includes('5%'))
+    assert.ok(translations.en.validatorReward.includes('25%'))
+    assert.ok(translations.en.validatorReward.includes('22%'))
+    assert.ok(translations.en.participantsReward.includes('60% / 15'))
+    assert.ok(translations.en.participantsReward.includes('15 Equal Seats'))
+
+    assert.ok(translations.tr.masternodeReward.includes('%5'))
+    assert.ok(translations.tr.validatorReward.includes('%25'))
+    assert.ok(translations.tr.validatorReward.includes('%22'))
+    assert.ok(translations.tr.participantsReward.includes('%60 / 15'))
+    assert.ok(translations.tr.participantsReward.includes('15 Eşit Koltuk'))
 
     assert.ok(translations.en.mescalDesc.includes('MESCAL v2'))
     assert.ok(translations.en.mescalDesc.includes('kt1p'))
@@ -67,12 +106,25 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
 
     assert.ok(translations.en.phase1Desc.includes('wallet.dat'))
     assert.ok(translations.en.phase1Desc.includes('BIP324'))
+    assert.ok(translations.en.phase1Desc.includes('UPGRADE_HARDENING_V1–V4'))
+    assert.ok(translations.en.phase1Desc.includes('POWLKv4/SYBILV4'))
+    assert.ok(translations.en.phase1Desc.includes('ADAM_VRF_KEY_MATURITY=100'))
+    assert.ok(translations.en.phase1Desc.includes('nProUpRegCooldownBlocks=100'))
+
     assert.ok(translations.tr.phase1Desc.includes('wallet.dat'))
     assert.ok(translations.tr.phase1Desc.includes('BIP324'))
+    assert.ok(translations.tr.phase1Desc.includes('UPGRADE_HARDENING_V1–V4'))
+    assert.ok(translations.tr.phase1Desc.includes('POWLKv4/SYBILV4'))
+    assert.ok(translations.tr.phase1Desc.includes('ADAM_VRF_KEY_MATURITY=100'))
+    assert.ok(translations.tr.phase1Desc.includes('nProUpRegCooldownBlocks=100'))
 
-    assert.ok(translations.en.phase4Desc.includes('-5/+5 PoSe'))
+    assert.ok(translations.en.phase4Desc.includes('V4 M-4 PoSe'))
+    assert.ok(translations.en.phase4Desc.includes('60%/15'))
+    assert.ok(translations.en.phase4Desc.includes('4/5–11/15'))
     assert.ok(translations.en.phase4Desc.includes('600'))
-    assert.ok(translations.tr.phase4Desc.includes('-5/+5 PoSe'))
+    assert.ok(translations.tr.phase4Desc.includes('V4 M-4 PoSe'))
+    assert.ok(translations.tr.phase4Desc.includes('%60/15'))
+    assert.ok(translations.tr.phase4Desc.includes('4/5–11/15'))
     assert.ok(translations.tr.phase4Desc.includes('600'))
 
     const serializedLower = JSON.stringify(translations).toLowerCase()
@@ -87,7 +139,20 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
       '18 dynamic',
       '18 dinamik',
       'v1.5.7.0',
-      'v1.5.8.0'
+      'v1.5.8.0',
+      'adam_fair_coord_v4',
+      '7+1+3',
+      '3-of-5',
+      '3/5–8/15',
+      '40% / 11',
+      '%40 / 11',
+      '25.45%',
+      '%25,45',
+      '3.64%',
+      '%3,64',
+      '11 equal seats',
+      '11 eşit koltuk',
+      '-5/+5 pose'
     ]) {
       assert.equal(serializedLower.includes(staleTerm), false, `Unexpected stale term in translations: ${staleTerm}`)
     }

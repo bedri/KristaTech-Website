@@ -193,10 +193,10 @@ export function calculateModelDSplits(heightInput: unknown): ModelDSplitPercenta
   if (h >= 5000) {
     return {
       dev: devPercent,
-      mn: parseFloat((remaining * 0.35).toFixed(4)),
+      mn: parseFloat((remaining * 0.05).toFixed(4)),
       quorum: parseFloat((remaining * 0.10).toFixed(4)),
-      participants: parseFloat((remaining * 0.40).toFixed(4)),
-      producer: parseFloat((remaining * 0.15).toFixed(4))
+      participants: parseFloat((remaining * 0.60).toFixed(4)),
+      producer: parseFloat((remaining * 0.25).toFixed(4))
     }
   }
 
@@ -333,4 +333,105 @@ export function drawUniqueCommittee<T>(
     pool[j] = tmp
   }
   return pool.slice(0, target)
+}
+
+/**
+ * Converts a KRISTA block count (30s target spacing) into a plain-language duration label.
+ */
+export function formatBlockDuration(blocksInput: unknown, localeInput: unknown = 'tr'): string {
+  const isTr = sanitizeLocale(localeInput) === 'tr'
+  const blocks = sanitizeMescalParams({ locktime: blocksInput }).locktime
+  const minutes = Math.max(1, Math.round(blocks / 2))
+
+  if (minutes < 120) {
+    return isTr ? `~${minutes} dakika` : `~${minutes} min`
+  }
+  if (minutes < 2880) {
+    const hours = Math.round(minutes / 60)
+    return isTr ? `~${hours} saat` : `~${hours} hours`
+  }
+  const days = parseFloat((minutes / 1440).toFixed(1))
+  return isTr
+    ? `~${days.toLocaleString('tr-TR')} gün`
+    : `~${days.toLocaleString('en-US')} days`
+}
+
+export interface MescalPlainSummary {
+  title: string
+  steps: Array<{ label: string; text: string }>
+}
+
+/**
+ * Produces a jargon-free, everyday-language summary of a MESCAL contract template.
+ */
+export function describeMescalContract(
+  templateInput: unknown,
+  paramsInput: MescalParamsInput = {},
+  localeInput: unknown = 'tr'
+): MescalPlainSummary {
+  const template: MescalTemplate =
+    templateInput === 'vesting' || templateInput === 'token' ? templateInput : 'escrow'
+  const params = sanitizeMescalParams(paramsInput)
+  const isTr = sanitizeLocale(localeInput) === 'tr'
+  const formattedAmount = params.amount.toLocaleString(isTr ? 'tr-TR' : 'en-US')
+  const duration = formatBlockDuration(params.locktime, localeInput)
+  const blockStr = params.locktime.toLocaleString(isTr ? 'tr-TR' : 'en-US')
+
+  if (template === 'escrow') {
+    return isTr
+      ? {
+          title: 'Madenci Kilit Kasası',
+          steps: [
+            { label: 'Amaç', text: `${formattedAmount} KRISTA teminatını cüzdanınızda güvenle kilitler ve madenciliğe katılmanızı sağlar.` },
+            { label: 'Süre', text: `Teminatınız seçtiğiniz ${duration} (${blockStr} blok) boyunca kilitli kalır; ardından tam kontrol size döner.` },
+            { label: 'Güvenlik', text: `Kilitli tutar başkasının hesabına gitmez, yalnızca belirlediğiniz iade adresinize geri açılır.` }
+          ]
+        }
+      : {
+          title: 'Miner Lock Vault',
+          steps: [
+            { label: 'Purpose', text: `Safely locks ${formattedAmount} KRISTA in your own wallet so you can participate in mining.` },
+            { label: 'Duration', text: `Funds stay locked for ${duration} (${blockStr} blocks), then unlock back to your full control.` },
+            { label: 'Safety', text: `Your coins never leave your custody and can only return to your chosen recovery address.` }
+          ]
+        }
+  }
+
+  if (template === 'vesting') {
+    return isTr
+      ? {
+          title: 'Zamanlı Ödeme Planı',
+          steps: [
+            { label: 'Amaç', text: 'Belirlenen KRISTA tutarını kararlaştırılan tarih veya blok süresi dolmadan harcanamaz biçimde saklar.' },
+            { label: 'Ödeme', text: 'Yaklaşık 24 saatlik bekleme (2.880 blok) tamamlandığında alıcı ödemeyi tek başına teslim alabilir.' },
+            { label: 'İade', text: 'Plan iptal edilirse veya süre aşılırsa tutar gönderenin iade adresine güvenle geri döner.' }
+          ]
+        }
+      : {
+          title: 'Scheduled Payout Plan',
+          steps: [
+            { label: 'Purpose', text: 'Holds KRISTA funds safely in escrow until the agreed waiting period has elapsed.' },
+            { label: 'Release', text: 'After ~24 hours (2,880 blocks), the recipient can claim the payout directly.' },
+            { label: 'Refund', text: 'If the plan expires unclaimed, funds return automatically to the sender recovery address.' }
+          ]
+        }
+  }
+
+  return isTr
+    ? {
+        title: 'Aracısız Güvenli Takas',
+        steps: [
+          { label: 'Amaç', text: 'İki taraf arasında aracı veya borsa olmadan "ya hep ya hiç" kuralıyla güvenli varlık takası yapar.' },
+          { label: 'Teslim', text: 'Gizli onay kodu girildiği anda alıcı tutarı anında kendi cüzdanına çekebilir.' },
+          { label: 'İade', text: `Takas ${duration} içinde tamamlanmazsa gönderen tüm bakiyesini eksiksiz geri alır.` }
+        ]
+      }
+    : {
+        title: 'Direct Safe Swap',
+        steps: [
+          { label: 'Purpose', text: 'Exchanges funds between two parties with an automatic all-or-nothing rule and no middleman.' },
+          { label: 'Delivery', text: 'Once the shared secret code is revealed, the recipient claims the payout immediately.' },
+          { label: 'Refund', text: `If the swap is not completed within ${duration}, the sender reclaims the full amount.` }
+        ]
+      }
 }

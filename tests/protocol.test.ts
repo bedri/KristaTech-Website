@@ -12,7 +12,9 @@ import {
   calculateRewardAmounts,
   sanitizeMescalParams,
   generateMescalBytecode,
+  describeMescalContract,
   drawUniqueCommittee,
+  formatBlockDuration,
   MAX_SAFE_BLOCK_HEIGHT,
   MAX_SUPPLY_KRISTA,
   MAX_LOCKTIME_BLOCKS
@@ -165,30 +167,30 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       assert.equal(amounts.participants, 11.8575)
     })
 
-    it('activates uniform 93% Model D 35/40/15/10 pool splits from block 5000 onward', () => {
+    it('activates uniform 93% Balanced Model D 5/60/25/10 pool splits from block 5000 onward', () => {
       const splits = calculateModelDSplits(5000)
       assert.equal(splits.dev, 7.0)
       // Remaining = 93.0%
-      assert.equal(splits.mn, 32.55)
-      assert.equal(splits.participants, 37.2)
-      assert.equal(splits.producer, 13.95)
+      assert.equal(splits.mn, 4.65)
+      assert.equal(splits.participants, 55.8)
+      assert.equal(splits.producer, 23.25)
       assert.equal(splits.quorum, 9.3)
       const sum = splits.dev + splits.mn + splits.quorum + splits.participants + splits.producer
       assert.equal(parseFloat(sum.toFixed(4)), 100)
 
       const amounts = calculateRewardAmounts(5000)
       assert.equal(amounts.total, 17)
-      assert.equal(amounts.mn, 5.5335)
-      assert.equal(amounts.participants, 6.324)
-      assert.equal(amounts.producer, 2.3715)
+      assert.equal(amounts.mn, 0.7905)
+      assert.equal(amounts.participants, 9.486)
+      assert.equal(amounts.producer, 3.9525)
       assert.equal(amounts.quorum, 1.581)
       assert.equal(amounts.dev, 1.19)
 
       const q2Amounts = calculateRewardAmounts(259202)
       assert.equal(q2Amounts.total, 16.6345)
-      assert.equal(q2Amounts.mn, 5.4145)
-      assert.equal(q2Amounts.participants, 6.188)
-      assert.equal(q2Amounts.producer, 2.3205)
+      assert.equal(q2Amounts.mn, 0.7735)
+      assert.equal(q2Amounts.participants, 9.2821)
+      assert.equal(q2Amounts.producer, 3.8675)
       assert.equal(q2Amounts.quorum, 1.547)
       assert.equal(q2Amounts.dev, 1.1644)
     })
@@ -255,6 +257,33 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       const allUnique = drawUniqueCommittee(['A', 'B', 'A', 'C', 'B'], 10)
       assert.equal(allUnique.length, 3)
       assert.equal(new Set(allUnique).size, 3)
+    })
+  })
+
+  describe('formatBlockDuration & describeMescalContract', () => {
+    it('formats KRISTA block locktimes into plain-language Turkish and English durations', () => {
+      assert.equal(formatBlockDuration(60, 'tr'), '~30 dakika')
+      assert.equal(formatBlockDuration(60, 'en'), '~30 min')
+      assert.equal(formatBlockDuration(2900, 'tr'), '~24 saat')
+      assert.equal(formatBlockDuration(2900, 'en'), '~24 hours')
+      assert.equal(formatBlockDuration(8640, 'tr'), '~3 gün')
+      assert.equal(formatBlockDuration(8640, 'en'), '~3 days')
+    })
+
+    it('produces 3 jargon-free plain-language steps for every contract template', () => {
+      for (const tpl of ['escrow', 'vesting', 'token'] as const) {
+        for (const loc of ['tr', 'en'] as const) {
+          const summary = describeMescalContract(tpl, { amount: 250, locktime: 2900 }, loc)
+          assert.ok(summary.title.length > 0)
+          assert.equal(summary.steps.length, 3)
+          for (const step of summary.steps) {
+            assert.ok(step.label.length > 0 && step.text.length > 0)
+            assert.equal(step.text.includes('OP_'), false, `${tpl}.${loc} must not contain script opcodes`)
+          }
+        }
+      }
+      const escrowTr = describeMescalContract('escrow', { amount: 250, locktime: 2900 }, 'tr')
+      assert.ok(escrowTr.steps[1]?.text.includes('~24 saat'))
     })
   })
 })

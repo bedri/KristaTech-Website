@@ -80,7 +80,11 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     assert.doesNotMatch(indexVue, /v-for="node in selectedCommittee"[\s\S]{0,80}:key="node"/)
   })
 
-  it('aligns app templates with Core v1.5.9.0+, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
+  it('keeps MESCAL technical CScript code collapsed behind a progressive <details> disclosure', () => {
+    assert.match(indexVue, /<details\s+class="mescal-code-details/)
+  })
+
+  it('aligns app templates with Balanced Model D, Hardening V4, Core v1.5.9.0, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
     const combinedMarkup = `${appVue}\n${indexVue}`
     for (const stalePattern of [
       /karekök/i,
@@ -90,7 +94,18 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
       /Asset Minting/i,
       /OP_MESCAL_HEADER/,
       /v1\.5\.7\.0/,
-      /v1\.5\.8\.0/
+      /v1\.5\.8\.0/,
+      /3\/5–8\/15/,
+      /3-of-5/,
+      /35 \/ 40 \/ 15 \/ 10/,
+      /25\.45%/,
+      /25,45/,
+      /40%\/11/,
+      /%40\/11/,
+      /9-Tab/i,
+      /9 Sekme/i,
+      /7\+1\+3/,
+      /ADAM_FAIR_COORD_V4/
     ]) {
       assert.doesNotMatch(combinedMarkup, stalePattern, `Markup must not contain stale spec: ${stalePattern}`)
     }
@@ -98,7 +113,13 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     for (const requiredTerm of [
       'v1.5.9.0',
       'Proto 70983',
-      'ADAM_FAIR_COORD_V4',
+      'Hardening V4',
+      'ADAM_FAIR_COORD_V5',
+      '4/5–11/15',
+      'V4 M-4 PoSe',
+      '60%/15',
+      'MORE ▾',
+      'Pin advanced tabs to top bar',
       'BIP324',
       'kt1p',
       'wallet.dat',
