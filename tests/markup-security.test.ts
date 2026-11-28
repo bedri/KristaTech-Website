@@ -105,7 +105,13 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
       /9-Tab/i,
       /9 Sekme/i,
       /7\+1\+3/,
-      /ADAM_FAIR_COORD_V4/
+      /ADAM_FAIR_COORD_V4/,
+      /Pre-Model D/i,
+      /Model D Öncesi/i,
+      /4[.,]800/,
+      /5[.,]000(?!0)/,
+      /5[.,]001/,
+      /spork/i
     ]) {
       assert.doesNotMatch(combinedMarkup, stalePattern, `Markup must not contain stale spec: ${stalePattern}`)
     }

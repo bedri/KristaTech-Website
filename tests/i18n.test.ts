@@ -67,7 +67,7 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.ok(translations.en.poblsDesc.includes('4-of-5'))
     assert.ok(translations.en.poblsDesc.includes('11-of-15'))
     assert.ok(translations.en.poblsDesc.includes('UPGRADE_HARDENING_V4'))
-    assert.ok(translations.en.poblsDesc.includes('45s'))
+    assert.ok(translations.en.poblsDesc.includes('25s'))
     assert.ok(translations.en.poblsDesc.includes('V4 M-4 PoSe'))
 
     assert.ok(translations.tr.poblsDesc.includes('KTDIP3'))
@@ -76,7 +76,7 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.ok(translations.tr.poblsDesc.includes('4-of-5'))
     assert.ok(translations.tr.poblsDesc.includes('11-of-15'))
     assert.ok(translations.tr.poblsDesc.includes('UPGRADE_HARDENING_V4'))
-    assert.ok(translations.tr.poblsDesc.includes('45 sn'))
+    assert.ok(translations.tr.poblsDesc.includes('25 sn'))
     assert.ok(translations.tr.poblsDesc.includes('V4 M-4 PoSe'))
 
     assert.ok(translations.en.masternodeReward.includes('5%'))
@@ -118,14 +118,14 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.ok(translations.tr.phase1Desc.includes('ADAM_VRF_KEY_MATURITY=100'))
     assert.ok(translations.tr.phase1Desc.includes('nProUpRegCooldownBlocks=100'))
 
-    assert.ok(translations.en.phase4Desc.includes('V4 M-4 PoSe'))
-    assert.ok(translations.en.phase4Desc.includes('60%/15'))
-    assert.ok(translations.en.phase4Desc.includes('4/5–11/15'))
-    assert.ok(translations.en.phase4Desc.includes('600'))
-    assert.ok(translations.tr.phase4Desc.includes('V4 M-4 PoSe'))
-    assert.ok(translations.tr.phase4Desc.includes('%60/15'))
-    assert.ok(translations.tr.phase4Desc.includes('4/5–11/15'))
-    assert.ok(translations.tr.phase4Desc.includes('600'))
+    assert.ok(translations.en.phase2Desc.includes('V4 M-4 PoSe'))
+    assert.ok(translations.en.phase2Desc.includes('60%/15'))
+    assert.ok(translations.en.phase2Desc.includes('4/5–11/15'))
+    assert.ok(translations.en.phase3Desc.includes('600'))
+    assert.ok(translations.tr.phase2Desc.includes('V4 M-4 PoSe'))
+    assert.ok(translations.tr.phase2Desc.includes('%60/15'))
+    assert.ok(translations.tr.phase2Desc.includes('4/5–11/15'))
+    assert.ok(translations.tr.phase3Desc.includes('600'))
 
     const serializedLower = JSON.stringify(translations).toLowerCase()
     for (const staleTerm of [
@@ -141,6 +141,17 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
       'v1.5.7.0',
       'v1.5.8.0',
       'adam_fair_coord_v4',
+      'pre-model d',
+      'model d öncesi',
+      '4,800',
+      '4.800',
+      '5,000',
+      '5.000',
+      '5,001',
+      '5.001',
+      'spork',
+      '45s anti-equivocation',
+      '45 sn çifte imza',
       '7+1+3',
       '3-of-5',
       '3/5–8/15',

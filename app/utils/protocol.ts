@@ -74,32 +74,23 @@ export function calculateNextMilestone(heightInput: unknown, localeInput: unknow
     return {
       target: 200,
       prev: 1,
-      eraName: isTr ? 'Aşama 1: Genesis ve MESCAL' : 'Phase 1: Genesis & MESCAL',
-      nextName: isTr ? 'Aşama 2: PoS ve ADAM (Blok 200)' : 'Phase 2: PoS & ADAM (Block 200)',
+      eraName: isTr ? 'Aşama 1: Başlangıç PoW ve MESCAL v2' : 'Phase 1: Bootstrap PoW & MESCAL v2',
+      nextName: isTr
+        ? 'Aşama 2: Birleşik Model D + PoMBL v12 + PoBLS (Blok 200)'
+        : 'Phase 2: Unified Model D + PoMBL v12 + PoBLS (Block 200)',
       remaining: 200 - h,
       progress: Math.min(100, Math.max(2, (h / 200) * 100))
     }
   }
 
-  if (h < 4800) {
+  if (h < 601) {
     return {
-      target: 4800,
+      target: 601,
       prev: 200,
-      eraName: isTr ? 'Aşama 2 Aktif: PoS + ADAM VRF' : 'Phase 2 Active: PoS + ADAM VRF',
-      nextName: isTr ? 'Aşama 3: PoMBL v12 (Blok 4.800)' : 'Phase 3: PoMBL v12 (Block 4,800)',
-      remaining: 4800 - h,
-      progress: Math.min(100, Math.max(5, ((h - 200) / 4600) * 100))
-    }
-  }
-
-  if (h < 5000) {
-    return {
-      target: 5000,
-      prev: 4800,
-      eraName: isTr ? 'Aşama 3 Aktif: PoMBL v12 (4.080 Perm)' : 'Phase 3 Active: PoMBL v12 (4,080 Perm)',
-      nextName: isTr ? 'Aşama 4: Model D + PoBLS LLMQ (Blok 5.000)' : 'Phase 4: Model D + PoBLS LLMQ (Block 5,000)',
-      remaining: 5000 - h,
-      progress: Math.min(100, Math.max(5, ((h - 4800) / 200) * 100))
+      eraName: isTr ? 'Aşama 2 Aktif: Model D + PoMBL v12 + PoBLS' : 'Phase 2 Active: Model D + PoMBL v12 + PoBLS',
+      nextName: isTr ? 'Aşama 3: PoS 600-Onay Olgunluğu (Blok 601)' : 'Phase 3: PoS 600-Conf Maturity (Block 601)',
+      remaining: 601 - h,
+      progress: Math.min(100, Math.max(5, ((h - 200) / (601 - 200)) * 100))
     }
   }
 
@@ -110,8 +101,8 @@ export function calculateNextMilestone(heightInput: unknown, localeInput: unknow
     target,
     prev,
     eraName: isTr
-      ? `Aşama 4 Aktif: Tam Model D • Çeyrek #${quarterIndex + 1}`
-      : `Phase 4 Active: Full Model D • Quarter #${quarterIndex + 1}`,
+      ? `Aşama 3+ Aktif: Tam Model D • Çeyrek #${quarterIndex + 1}`
+      : `Phase 3+ Active: Full Model D • Quarter #${quarterIndex + 1}`,
     nextName: isTr
       ? `Çeyrek #${quarterIndex + 2} Emisyon Geçişi (Blok ${target.toLocaleString('tr-TR')})`
       : `Quarter #${quarterIndex + 2} Emission Step (Block ${target.toLocaleString('en-US')})`,
@@ -158,7 +149,7 @@ export function calculateEmissionEpochLabel(heightInput: unknown, localeInput: u
   }
 
   const h = sanitizeBlockHeight(raw, 1)
-  if (h < 5000) return isTr ? 'Model D Öncesi Dönem (17 KRISTA)' : 'Pre-Model D Era (17 KRISTA)'
+  if (h < 200) return isTr ? 'Başlangıç PoW Dönemi (17 KRISTA)' : 'Bootstrap PoW Era (17 KRISTA)'
 
   const period = Math.floor((h - 2) / 259200) + 1
   return isTr
@@ -190,22 +181,12 @@ export function calculateModelDSplits(heightInput: unknown): ModelDSplitPercenta
   const devPercent = 7.0
   const remaining = parseFloat((100.0 - devPercent).toFixed(4))
 
-  if (h >= 5000) {
+  if (h >= 200) {
     return {
       dev: devPercent,
       mn: parseFloat((remaining * 0.05).toFixed(4)),
       quorum: parseFloat((remaining * 0.10).toFixed(4)),
       participants: parseFloat((remaining * 0.60).toFixed(4)),
-      producer: parseFloat((remaining * 0.25).toFixed(4))
-    }
-  }
-
-  if (h >= 200) {
-    return {
-      dev: devPercent,
-      mn: 0.0,
-      quorum: 0.0,
-      participants: parseFloat((remaining * 0.75).toFixed(4)),
       producer: parseFloat((remaining * 0.25).toFixed(4))
     }
   }

@@ -75,29 +75,22 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       assert.match(m.eraName, /Aşama 1/)
     })
 
-    it('computes Phase 2 milestone for blocks 200..4799', () => {
-      const m = calculateNextMilestone(2500, 'en')
-      assert.equal(m.target, 4800)
-      assert.equal(m.remaining, 2300)
-      assert.equal(m.progress, 50)
+    it('computes Phase 2 milestone for blocks 200..600 toward PoS 600-conf maturity at #601', () => {
+      const m = calculateNextMilestone(400, 'en')
+      assert.equal(m.prev, 200)
+      assert.equal(m.target, 601)
+      assert.equal(m.remaining, 201)
+      assert.ok(m.progress >= 49 && m.progress <= 51)
       assert.match(m.eraName, /Phase 2 Active/)
     })
 
-    it('computes Phase 3 milestone for blocks 4800..4999', () => {
-      const m = calculateNextMilestone(4900, 'en')
-      assert.equal(m.target, 5000)
-      assert.equal(m.remaining, 100)
-      assert.equal(m.progress, 50)
-      assert.match(m.eraName, /Phase 3 Active/)
-    })
-
-    it('computes Phase 4 quarterly emission milestone dynamically for blocks >= 5000', () => {
+    it('computes Phase 3+ quarterly emission milestone dynamically for blocks >= 601', () => {
       const m = calculateNextMilestone(15000, 'tr')
       assert.equal(m.prev, 2)
       assert.equal(m.target, 259202)
       assert.equal(m.remaining, 244202)
       assert.ok(m.progress >= 2 && m.progress < 100)
-      assert.match(m.eraName, /Aşama 4 Aktif: Tam Model D • Çeyrek #1/)
+      assert.match(m.eraName, /Aşama 3\+ Aktif: Tam Model D • Çeyrek #1/)
     })
   })
 
@@ -112,14 +105,13 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
 
     it('returns unified 17 KRISTA starting at Block 2 and applies 2.15% quarterly geometric decay', () => {
       assert.equal(calculateTotalBlockReward(2), 17)
-      assert.equal(calculateTotalBlockReward(500), 17)
-      assert.equal(calculateTotalBlockReward(4800), 17)
-      assert.equal(calculateTotalBlockReward(5000), 17)
+      assert.equal(calculateTotalBlockReward(200), 17)
+      assert.equal(calculateTotalBlockReward(601), 17)
       assert.equal(calculateTotalBlockReward(259201), 17)
       // Quarter 2 starts at 2 + 259200 = 259202: 17 * 0.9785 = 16.6345
       assert.equal(calculateTotalBlockReward(259202), 16.6345)
-      assert.match(calculateEmissionEpochLabel(500, 'tr'), /Model D Öncesi/)
-      assert.match(calculateEmissionEpochLabel(5000, 'en'), /Quarter #1 \(2\.15% Decay\)/)
+      assert.match(calculateEmissionEpochLabel(100, 'tr'), /Başlangıç PoW/)
+      assert.match(calculateEmissionEpochLabel(200, 'en'), /Quarter #1 \(2\.15% Decay\)/)
       assert.match(calculateEmissionEpochLabel(259202, 'en'), /Quarter #2/)
     })
   })
@@ -136,7 +128,7 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       })
     })
 
-    it('allocates 7% dev and 93% producer during Classic PoW (blocks 2..199)', () => {
+    it('allocates 7% dev and 93% producer during Bootstrap PoW (blocks 2..199)', () => {
       const splits = calculateModelDSplits(100)
       assert.equal(splits.dev, 7.0)
       assert.equal(splits.producer, 93.0)
@@ -151,24 +143,8 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       assert.equal(amounts.producer, 15.81)
     })
 
-    it('allocates 7% dev, 23.25% producer (25% pool), and 69.75% validators (75% pool) in Pre-Model D ADAM (blocks 200..4999)', () => {
-      const splits = calculateModelDSplits(500)
-      assert.equal(splits.dev, 7.0)
-      assert.equal(splits.producer, 23.25)
-      assert.equal(splits.participants, 69.75)
-      assert.equal(splits.mn, 0)
-      const sum = splits.dev + splits.mn + splits.quorum + splits.participants + splits.producer
-      assert.equal(parseFloat(sum.toFixed(4)), 100)
-
-      const amounts = calculateRewardAmounts(500)
-      assert.equal(amounts.total, 17)
-      assert.equal(amounts.dev, 1.19)
-      assert.equal(amounts.producer, 3.9525)
-      assert.equal(amounts.participants, 11.8575)
-    })
-
-    it('activates uniform 93% Balanced Model D 5/60/25/10 pool splits from block 5000 onward', () => {
-      const splits = calculateModelDSplits(5000)
+    it('activates uniform 93% Balanced Model D 5/60/25/10 pool splits from block 200 onward', () => {
+      const splits = calculateModelDSplits(200)
       assert.equal(splits.dev, 7.0)
       // Remaining = 93.0%
       assert.equal(splits.mn, 4.65)
@@ -178,7 +154,7 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       const sum = splits.dev + splits.mn + splits.quorum + splits.participants + splits.producer
       assert.equal(parseFloat(sum.toFixed(4)), 100)
 
-      const amounts = calculateRewardAmounts(5000)
+      const amounts = calculateRewardAmounts(200)
       assert.equal(amounts.total, 17)
       assert.equal(amounts.mn, 0.7905)
       assert.equal(amounts.participants, 9.486)
