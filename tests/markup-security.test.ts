@@ -84,7 +84,7 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     assert.match(indexVue, /<details\s+class="mescal-code-details/)
   })
 
-  it('aligns app templates with Balanced Model D, Hardening V4, Core v1.5.9.0, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
+  it('aligns app templates with Balanced Model D, Hardening V4, Core v1.6.0.0, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
     const combinedMarkup = `${appVue}\n${indexVue}`
     for (const stalePattern of [
       /karekök/i,
@@ -117,8 +117,8 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     }
 
     for (const requiredTerm of [
-      'v1.5.9.0',
-      'Proto 70983',
+      'v1.6.0.0',
+      'Proto 70984',
       'Hardening V4',
       'ADAM_FAIR_COORD_V5',
       '4/5–11/15',
