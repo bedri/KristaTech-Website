@@ -117,8 +117,8 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     }
 
     for (const requiredTerm of [
-      'v1.6.0.0',
-      'Proto 70984',
+      'v2.0.0.0',
+      'Proto 71000',
       'Hardening V4',
       'ADAM_FAIR_COORD_V5',
       '4/5–11/15',
