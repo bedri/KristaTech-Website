@@ -184,10 +184,10 @@ export function calculateModelDSplits(heightInput: unknown): ModelDSplitPercenta
   if (h >= 200) {
     return {
       dev: devPercent,
-      mn: parseFloat((remaining * 0.05).toFixed(4)),
+      mn: parseFloat((remaining * 0.10).toFixed(4)),
       quorum: parseFloat((remaining * 0.10).toFixed(4)),
       participants: parseFloat((remaining * 0.60).toFixed(4)),
-      producer: parseFloat((remaining * 0.25).toFixed(4))
+      producer: parseFloat((remaining * 0.20).toFixed(4))
     }
   }
 

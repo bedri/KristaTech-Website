@@ -79,15 +79,15 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.ok(translations.tr.poblsDesc.includes('25 sn'))
     assert.ok(translations.tr.poblsDesc.includes('V4 M-4 PoSe'))
 
-    assert.ok(translations.en.masternodeReward.includes('5%'))
-    assert.ok(translations.en.validatorReward.includes('25%'))
-    assert.ok(translations.en.validatorReward.includes('22%'))
+    assert.ok(translations.en.masternodeReward.includes('10%'))
+    assert.ok(translations.en.validatorReward.includes('20%'))
+    assert.ok(translations.en.validatorReward.includes('17%'))
     assert.ok(translations.en.participantsReward.includes('60% / 15'))
     assert.ok(translations.en.participantsReward.includes('15 Equal Seats'))
 
-    assert.ok(translations.tr.masternodeReward.includes('%5'))
-    assert.ok(translations.tr.validatorReward.includes('%25'))
-    assert.ok(translations.tr.validatorReward.includes('%22'))
+    assert.ok(translations.tr.masternodeReward.includes('%10'))
+    assert.ok(translations.tr.validatorReward.includes('%20'))
+    assert.ok(translations.tr.validatorReward.includes('%17'))
     assert.ok(translations.tr.participantsReward.includes('%60 / 15'))
     assert.ok(translations.tr.participantsReward.includes('15 Eşit Koltuk'))
 

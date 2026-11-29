@@ -117,8 +117,8 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     }
 
     for (const requiredTerm of [
-      'v2.0.0.0',
-      'Proto 71000',
+      'v2.0.0.1',
+      'Proto 71001',
       'Hardening V4',
       'ADAM_FAIR_COORD_V5',
       '4/5–11/15',
@@ -130,9 +130,7 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
       'kt1p',
       'wallet.dat',
       'KTIP 01–14',
-      'PoM 1.25x',
-      'PoL 3x',
-      'PoB 6x'
+      'PoL 3x'
     ]) {
       assert.ok(combinedMarkup.includes(requiredTerm), `Expected required protocol term in markup: ${requiredTerm}`)
     }

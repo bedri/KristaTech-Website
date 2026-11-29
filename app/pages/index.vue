@@ -304,7 +304,7 @@ const chainSpecs = computed(() => {
     },
     {
       label: isTr ? 'Protokol ve Çekirdek Sürüm' : 'Protocol & Core Release',
-      value: 'v2.0.0.0 (Proto 71000 • Hardening V4 • 8 MB / 30s • BIP324)'
+      value: 'v2.0.0.1 (Proto 71001 • Hardening V4 • 8 MB / 30s • BIP324)'
     },
     {
       label: isTr ? 'Adres Ön Eki ve DNS Seeder' : 'Address Prefix & DNS Seeder',
@@ -313,8 +313,8 @@ const chainSpecs = computed(() => {
     {
       label: isTr ? 'Cüzdan ve Ekosistem Ailesi' : 'Wallet & Ecosystem Suite',
       value: isTr
-        ? 'Qt Core v2.0.0.0 (Ana Sekmeler + MORE ▾ menüsü, isteğe bağlı "Pin advanced tabs to top bar" ayarı) • Light/PWA • Mobil • Tarayıcı MV3 • Electrum SPV'
-        : 'Qt Core v2.0.0.0 (Primary Tabs + MORE ▾ overflow menu, optional "Pin advanced tabs to top bar" setting) • Light/PWA • Mobile • Browser MV3 • Electrum SPV'
+        ? 'Qt Core v2.0.0.1 (Ana Sekmeler + MORE ▾ menüsü, isteğe bağlı "Pin advanced tabs to top bar" ayarı) • Light/PWA • Mobil • Tarayıcı MV3 • Electrum SPV'
+        : 'Qt Core v2.0.0.1 (Primary Tabs + MORE ▾ overflow menu, optional "Pin advanced tabs to top bar" setting) • Light/PWA • Mobile • Browser MV3 • Electrum SPV'
     }
   ]
 })
@@ -369,8 +369,8 @@ const researchPapers = computed(() => {
       accent: 'cobalt',
       title: isTr ? 'Token Ekonomisi Çalışması' : 'Tokenomics & Model D Study',
       desc: isTr
-        ? 'Dengeli Model D: %5 pasif MN, %60 eşit doğrulayıcı komitesi (%60/15 = %4,00/koltuk), %25 üretici (%22 PoS+%3 Koord.), %10 imzacı-odaklı LLMQ ve %50/%50 yakım/hazine.'
-        : 'Balanced Model D: 5% MN, 60% committee (60%/15 = 4.00%/seat), 25% producer (22%+3%), 10% signer-only LLMQ, and 50/50 burn/treasury.',
+        ? 'Seçenek A Model D: %10 pasif MN, %60 eşit doğrulayıcı komitesi (%60/15 = %4,00/koltuk), %20 üretici (%17 PoS+%3 Koord.), %10 imzacı-odaklı LLMQ ve %50/%50 yakım/hazine.'
+        : 'Option A Model D: 10% MN, 60% committee (60%/15 = 4.00%/seat), 20% producer (17%+3%), 10% signer-only LLMQ, and 50/50 burn/treasury.',
       href: `${base}/${isTr ? 'Tokenomics_Study_TR.md' : 'Tokenomics_Study.md'}`
     },
     {
@@ -419,8 +419,8 @@ const researchPapers = computed(() => {
       accent: 'coral',
       title: isTr ? 'MPA ve PoMBL Konsensüsü' : 'MPA & PoMBL Consensus',
       desc: isTr
-        ? 'MPA (PoM 1.25x α=0.25, canlı PoL 3x, PoB 6x), 4.080 3’lü permütasyon zorluk ağırlıkları ve ikili imza (PoMBL) kuralları.'
-        : 'MPA weights (PoM 1.25x α=0.25, live PoL 3x, PoB 6x), 4,080 3-permutation difficulties, and dual-signature PoMBL verification.',
+        ? 'MPA (canlı PoL 3x, PoS 1x), 4.080 3’lü permütasyon zorluk ağırlıkları, protokol yakım muhasebesi ve ikili imza (PoMBL) kuralları.'
+        : 'MPA weights (live PoL 3x, PoS 1x), 4,080 3-permutation difficulties, protocol burn accounting, and dual-signature PoMBL verification.',
       href: `${base}/${isTr ? 'MPA_Consensus_TR.md' : 'MPA_Consensus.md'}`
     },
     {
@@ -473,7 +473,7 @@ const researchPapers = computed(() => {
             </span>
             <span class="hidden sm:inline text-cobalt-200 dark:text-slate-700">•</span>
             <span class="hidden sm:inline text-xs font-mono text-slate-500 dark:text-slate-400">
-              Core v2.0.0.0
+              Core v2.0.0.1
             </span>
           </div>
 
@@ -686,7 +686,7 @@ const researchPapers = computed(() => {
             {{ masternodesCount.toLocaleString() }}
           </div>
           <p class="text-xs text-cobalt-700 dark:text-cobalt-300 font-semibold mt-2">
-            {{ locale === 'tr' ? '4.200 KRISTA • %5 Pasif + %32 Eşit (8×%4) + %10 LLMQ • KTDIP3' : '4,200 KRISTA • 5% Passive + 32% Equal (8×4%) + 10% LLMQ • KTDIP3' }}
+            {{ locale === 'tr' ? '4.200 KRISTA • %10 Pasif + %32 Eşit (8×%4) + %10 LLMQ • KTDIP3' : '4,200 KRISTA • 10% Passive + 32% Equal (8×4%) + 10% LLMQ • KTDIP3' }}
           </p>
         </div>
 
@@ -1112,8 +1112,8 @@ const researchPapers = computed(() => {
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {{ locale === 'tr'
-                  ? 'KTDIP3 deterministik kimlik (wallet.dat mnmeta, masternode.conf emekli, 1-tık kurulum), dinamik 4/5–11/15 BFT LLMQ quorum imzaları (V4 M-4 PoSe) ve doğrulayıcı komite hizmetlerini yürütür. Model D kapsamında %5 Pasif + %32 (8 × %4,00) Eşit Ücretli Komite + %10 Yalnızca İmzacı LLMQ + PoM 1.25x alır.'
-                  : 'Provides KTDIP3 deterministic validation (wallet.dat mnmeta, masternode.conf retired, 1-click setup), dynamic 4/5–11/15 BFT LLMQ signing (V4 M-4 PoSe), and committee duties. Receives 5% Passive + 32% (8 × 4.00%) Equal-Pay Committee + 10% Signer-Only LLMQ + PoM 1.25x under Model D.' }}
+                  ? 'KTDIP3 deterministik kimlik (wallet.dat mnmeta, masternode.conf emekli, 1-tık kurulum), dinamik 4/5–11/15 BFT LLMQ quorum imzaları (V4 M-4 PoSe) ve doğrulayıcı komite hizmetlerini yürütür. Model D kapsamında %10 Pasif + %32 (8 × %4,00) Eşit Ücretli Komite + %10 Yalnızca İmzacı LLMQ alır.'
+                  : 'Provides KTDIP3 deterministic validation (wallet.dat mnmeta, masternode.conf retired, 1-click setup), dynamic 4/5–11/15 BFT LLMQ signing (V4 M-4 PoSe), and committee duties. Receives 10% Passive + 32% (8 × 4.00%) Equal-Pay Committee + 10% Signer-Only LLMQ under Model D.' }}
               </p>
             </div>
 
@@ -1134,11 +1134,11 @@ const researchPapers = computed(() => {
               </p>
             </div>
 
-            <!-- Tier 3: PoS Staker & Active PoM / PoL / PoB -->
+            <!-- Tier 3: PoS Staker & Live PoL -->
             <div class="tonal-panel p-5 rounded-2xl border-l-4 border-l-cobalt-600 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-extrabold text-base text-slate-800 dark:text-white">
-                  {{ locale === 'tr' ? '3. PoS Staker (PoM 1.25x, PoL 3x, PoB 6x)' : '3. PoS Staker (PoM 1.25x, PoL 3x, PoB 6x)' }}
+                  {{ locale === 'tr' ? '3. PoS Staker (PoS 1x, Canlı PoL 3x)' : '3. PoS Staker (PoS 1x, Live PoL 3x)' }}
                 </span>
                 <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-900 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200/70 dark:border-slate-700">
                   {{ locale === 'tr' ? 'Blok 200+ Aktif' : 'Active Block 200+' }}
@@ -1146,8 +1146,8 @@ const researchPapers = computed(() => {
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {{ locale === 'tr'
-                  ? 'Blok 200+ aktif (Dengeli Model D\'de %25 Üretici: %22 Staker + %100 ücret + %3 Koord.; PoM 1.25x, PoL 3x, PoB 6x çarpanları; Blok 200 UPGRADE_STAKE_MIN_DEPTH_V2 ile 600 onay olgunluğu).'
-                  : 'Active from Block 200 (25% Producer in Balanced Model D: 22% Staker + 100% fees + 3% Coord) with PoM 1.25x, PoL 3x & PoB 6x weights and 600-conf maturity from Block 200 (UPGRADE_STAKE_MIN_DEPTH_V2).' }}
+                  ? 'Blok 200+ aktif (Seçenek A Model D\'de %20 Üretici: %17 Staker + %100 ücret + %3 Koord.; canlı CLTV kilidi koruyan PoL 3x ağırlık; Blok 200 UPGRADE_STAKE_MIN_DEPTH_V2 ile 600 onay olgunluğu).'
+                  : 'Active from Block 200 (20% Producer in Option A Model D: 17% Staker + 100% fees + 3% Coord) with live lock-preserving PoL 3x weight and 600-conf maturity from Block 200 (UPGRADE_STAKE_MIN_DEPTH_V2).' }}
               </p>
             </div>
           </div>
@@ -1214,8 +1214,8 @@ const researchPapers = computed(() => {
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {{ locale === 'tr'
-                ? '4/5–11/15 BFT LLMQ yönetimli Geliştirici Hazine Fonu (%7.0) ayrıldıktan sonra kalan %93.0 net havuz Blok 200 itibarıyla birleşik Dengeli Model D kapsamında %5 / %60 (%60/15 = %4,00 eşit) / %25 (%22 Staker [Blok 200 UPGRADE_STAKE_MIN_DEPTH_V2 ile 600 onay derinliği] + %3 Koord. + %100 PoS ücreti) / %10 (yalnızca aktif LLMQ imzacıları) oranlarıyla dağıtılır; sahipsiz paylar %50 Yakım / %50 Hazine olarak bölünür.'
-                : 'After the 4/5–11/15 BFT LLMQ-governed Developer Fund (7.0%), the uniform 93.0% net pool distributes 5% / 60% (60/15 = 4.00% equal per seat) / 25% (22% Staker [600-conf maturity via Block 200 UPGRADE_STAKE_MIN_DEPTH_V2] + 3% Coord + 100% PoS fees) / 10% (signer-only dynamic LLMQ) from Block 200 onward under unified Balanced Model D, with unclaimed shares split 50% Burn / 50% Treasury.' }}
+                ? '4/5–11/15 BFT LLMQ yönetimli Geliştirici Hazine Fonu (%7.0) ayrıldıktan sonra kalan %93.0 net havuz Blok 200 itibarıyla birleşik Seçenek A Model D kapsamında %10 / %60 (%60/15 = %4,00 eşit) / %20 (%17 Staker [Blok 200 UPGRADE_STAKE_MIN_DEPTH_V2 ile 600 onay derinliği] + %3 Koord. + %100 PoS ücreti) / %10 (yalnızca aktif LLMQ imzacıları) oranlarıyla dağıtılır; sahipsiz paylar %50 Yakım / %50 Hazine olarak bölünür.'
+                : 'After the 4/5–11/15 BFT LLMQ-governed Developer Fund (7.0%), the uniform 93.0% net pool distributes 10% / 60% (60/15 = 4.00% equal per seat) / 20% (17% Staker [600-conf maturity via Block 200 UPGRADE_STAKE_MIN_DEPTH_V2] + 3% Coord + 100% PoS fees) / 10% (signer-only dynamic LLMQ) from Block 200 onward under unified Option A Model D, with unclaimed shares split 50% Burn / 50% Treasury.' }}
             </p>
           </div>
         </div>
