@@ -74,10 +74,10 @@ export function calculateNextMilestone(heightInput: unknown, localeInput: unknow
     return {
       target: 200,
       prev: 1,
-      eraName: isTr ? 'Aşama 1: Başlangıç PoW ve MESCAL v2' : 'Phase 1: Bootstrap PoW & MESCAL v2',
+      eraName: isTr ? 'Aşama 1: Başlangıç PoW, SegWit & MESCAL v2' : 'Phase 1: Bootstrap PoW, SegWit & MESCAL v2',
       nextName: isTr
-        ? 'Aşama 2: Birleşik Model D + PoMBL v12 + PoBLS (Blok 200)'
-        : 'Phase 2: Unified Model D + PoMBL v12 + PoBLS (Block 200)',
+        ? 'Aşama 2: UPGRADE_MODELD (50/30/20) + PoMBL v12 + PoBLS (Blok 200)'
+        : 'Phase 2: UPGRADE_MODELD (50/30/20) + PoMBL v12 + PoBLS (Block 200)',
       remaining: 200 - h,
       progress: Math.min(100, Math.max(2, (h / 200) * 100))
     }
@@ -87,7 +87,7 @@ export function calculateNextMilestone(heightInput: unknown, localeInput: unknow
     return {
       target: 601,
       prev: 200,
-      eraName: isTr ? 'Aşama 2 Aktif: Model D + PoMBL v12 + PoBLS' : 'Phase 2 Active: Model D + PoMBL v12 + PoBLS',
+      eraName: isTr ? 'Aşama 2 Aktif: Model D (50/30/20) + PoMBL v12 + PoBLS' : 'Phase 2 Active: Model D (50/30/20) + PoMBL v12 + PoBLS',
       nextName: isTr ? 'Aşama 3: PoS 600-Onay Olgunluğu (Blok 601)' : 'Phase 3: PoS 600-Conf Maturity (Block 601)',
       remaining: 601 - h,
       progress: Math.min(100, Math.max(5, ((h - 200) / (601 - 200)) * 100))
@@ -185,8 +185,8 @@ export function calculateModelDSplits(heightInput: unknown): ModelDSplitPercenta
     return {
       dev: devPercent,
       mn: parseFloat((remaining * 0.10).toFixed(4)),
-      quorum: parseFloat((remaining * 0.10).toFixed(4)),
-      participants: parseFloat((remaining * 0.60).toFixed(4)),
+      quorum: parseFloat((remaining * 0.40).toFixed(4)),
+      participants: parseFloat((remaining * 0.30).toFixed(4)),
       producer: parseFloat((remaining * 0.20).toFixed(4))
     }
   }

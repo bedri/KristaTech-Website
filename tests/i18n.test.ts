@@ -37,95 +37,121 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.equal(translate('__proto__', 'brandName'), 'KRISTA')
   })
 
-  it('aligns bilingual protocol copy with Balanced Model D, Hardening V4, KTDIP3, BIP324 & MESCAL v2', () => {
-    assert.ok(translations.en.adamBadge.includes('8+2+3+2 Dual-Track (15 Seats)'))
-    assert.ok(translations.tr.adamBadge.includes('8+2+3+2 Çift Kulvar (15 Koltuk)'))
+  it('aligns bilingual protocol copy with Core v2.3.0.0 (KTIP-0016, KTIP-0015, BASE_NETWORK, UPGRADE_MODELD & MESCAL v2)', () => {
+    assert.ok(translations.en.adamBadge.includes('10-Seat (6 Coin-Lock + 4 Free)'))
+    assert.ok(translations.tr.adamBadge.includes('10 Koltuk (6 Coin-Lock + 4 Ücretsiz)'))
 
-    assert.ok(translations.en.adamDesc.includes('ADAM_FAIR_COORD_V5'))
-    assert.ok(translations.en.adamDesc.includes('>=55%'))
-    assert.ok(translations.en.adamDesc.includes('15-seat'))
-    assert.ok(translations.en.adamDesc.includes('8 Masternodes'))
+    assert.ok(translations.en.adamDesc.includes('KTIP-0016'))
+    assert.ok(translations.en.adamDesc.includes('ADAM_MN_COORD_V6'))
+    assert.ok(translations.en.adamDesc.includes('10-seat'))
+    assert.ok(translations.en.adamDesc.includes('6 Coin-Lock'))
     assert.ok(translations.en.adamDesc.includes('ADAM_VRF_KEY_MATURITY=100'))
-    assert.ok(translations.en.adamDesc.includes('POWLKv4'))
-    assert.ok(translations.en.adamDesc.includes('SYBILV4'))
-    assert.ok(translations.en.adamDesc.includes('Proportional'))
+    assert.ok(translations.en.adamDesc.includes('15–19 bit'))
+    assert.ok(translations.en.adamDesc.includes('240'))
     assert.ok(translations.en.adamDesc.includes('4,080'))
 
-    assert.ok(translations.tr.adamDesc.includes('ADAM_FAIR_COORD_V5'))
-    assert.ok(translations.tr.adamDesc.includes('>=%55'))
-    assert.ok(translations.tr.adamDesc.includes('15 koltuklu'))
-    assert.ok(translations.tr.adamDesc.includes('8 Masternode'))
+    assert.ok(translations.tr.adamDesc.includes('KTIP-0016'))
+    assert.ok(translations.tr.adamDesc.includes('ADAM_MN_COORD_V6'))
+    assert.ok(translations.tr.adamDesc.includes('10 koltuklu'))
+    assert.ok(translations.tr.adamDesc.includes('6 Coin-Lock'))
     assert.ok(translations.tr.adamDesc.includes('ADAM_VRF_KEY_MATURITY=100'))
-    assert.ok(translations.tr.adamDesc.includes('POWLKv4'))
-    assert.ok(translations.tr.adamDesc.includes('SYBILV4'))
-    assert.ok(translations.tr.adamDesc.includes('Orantılı'))
+    assert.ok(translations.tr.adamDesc.includes('15–19 bit'))
+    assert.ok(translations.tr.adamDesc.includes('240'))
     assert.ok(translations.tr.adamDesc.includes('4.080'))
 
     assert.ok(translations.en.poblsDesc.includes('KTDIP3'))
     assert.ok(translations.en.poblsDesc.includes('wallet.dat'))
     assert.ok(translations.en.poblsDesc.includes('BIP324'))
+    assert.ok(translations.en.poblsDesc.includes('UPGRADE_MODELD'))
     assert.ok(translations.en.poblsDesc.includes('4-of-5'))
     assert.ok(translations.en.poblsDesc.includes('11-of-15'))
-    assert.ok(translations.en.poblsDesc.includes('UPGRADE_HARDENING_V4'))
     assert.ok(translations.en.poblsDesc.includes('25s'))
-    assert.ok(translations.en.poblsDesc.includes('V4 M-4 PoSe'))
+    assert.ok(translations.en.poblsDesc.includes('40%'))
+    assert.ok(translations.en.poblsDesc.includes('KTLQ'))
+    assert.ok(translations.en.poblsDesc.includes('KTIP-0015'))
+    assert.ok(translations.en.poblsDesc.includes('rewarddb'))
 
     assert.ok(translations.tr.poblsDesc.includes('KTDIP3'))
     assert.ok(translations.tr.poblsDesc.includes('wallet.dat'))
     assert.ok(translations.tr.poblsDesc.includes('BIP324'))
+    assert.ok(translations.tr.poblsDesc.includes('UPGRADE_MODELD'))
     assert.ok(translations.tr.poblsDesc.includes('4-of-5'))
     assert.ok(translations.tr.poblsDesc.includes('11-of-15'))
-    assert.ok(translations.tr.poblsDesc.includes('UPGRADE_HARDENING_V4'))
     assert.ok(translations.tr.poblsDesc.includes('25 sn'))
-    assert.ok(translations.tr.poblsDesc.includes('V4 M-4 PoSe'))
+    assert.ok(translations.tr.poblsDesc.includes('%40'))
+    assert.ok(translations.tr.poblsDesc.includes('KTLQ'))
+    assert.ok(translations.tr.poblsDesc.includes('KTIP-0015'))
+    assert.ok(translations.tr.poblsDesc.includes('rewarddb'))
 
     assert.ok(translations.en.masternodeReward.includes('10%'))
+    assert.ok(translations.en.masternodeReward.includes('rewarddb'))
+    assert.ok(translations.en.quorumReward.includes('40%'))
+    assert.ok(translations.en.quorumReward.includes('KTLQ'))
     assert.ok(translations.en.validatorReward.includes('20%'))
     assert.ok(translations.en.validatorReward.includes('17%'))
-    assert.ok(translations.en.participantsReward.includes('60% / 15'))
-    assert.ok(translations.en.participantsReward.includes('15 Equal Seats'))
+    assert.ok(translations.en.participantsReward.includes('30% / 10'))
+    assert.ok(translations.en.participantsReward.includes('3.00%'))
+    assert.ok(translations.en.participantsReward.includes('6 Coin-Lock'))
+    assert.ok(translations.en.participantsReward.includes('4 Free'))
 
     assert.ok(translations.tr.masternodeReward.includes('%10'))
+    assert.ok(translations.tr.masternodeReward.includes('rewarddb'))
+    assert.ok(translations.tr.quorumReward.includes('%40'))
+    assert.ok(translations.tr.quorumReward.includes('KTLQ'))
     assert.ok(translations.tr.validatorReward.includes('%20'))
     assert.ok(translations.tr.validatorReward.includes('%17'))
-    assert.ok(translations.tr.participantsReward.includes('%60 / 15'))
-    assert.ok(translations.tr.participantsReward.includes('15 Eşit Koltuk'))
+    assert.ok(translations.tr.participantsReward.includes('%30 / 10'))
+    assert.ok(translations.tr.participantsReward.includes('%3,00'))
+    assert.ok(translations.tr.participantsReward.includes('6 Coin-Lock'))
+    assert.ok(translations.tr.participantsReward.includes('4 Ücretsiz'))
 
     assert.ok(translations.en.mescalDesc.includes('MESCAL v2'))
+    assert.ok(translations.en.mescalDesc.includes('kt1q'))
     assert.ok(translations.en.mescalDesc.includes('kt1p'))
+    assert.ok(translations.en.mescalDesc.includes('OP_CHECKSIGADD'))
     assert.ok(translations.en.mescalDesc.includes('BIP174 PSBT'))
     assert.ok(translations.en.mescalDesc.includes('250 KRISTA'))
-    assert.ok(translations.en.mescalDesc.includes('10 KRISTA'))
     assert.ok(translations.en.mescalDesc.includes('0 KRISTA'))
+
     assert.ok(translations.tr.mescalDesc.includes('MESCAL v2'))
+    assert.ok(translations.tr.mescalDesc.includes('kt1q'))
     assert.ok(translations.tr.mescalDesc.includes('kt1p'))
+    assert.ok(translations.tr.mescalDesc.includes('OP_CHECKSIGADD'))
     assert.ok(translations.tr.mescalDesc.includes('BIP174 PSBT'))
     assert.ok(translations.tr.mescalDesc.includes('250 KRISTA'))
-    assert.ok(translations.tr.mescalDesc.includes('10 KRISTA'))
     assert.ok(translations.tr.mescalDesc.includes('0 KRISTA'))
 
+    assert.ok(translations.en.phase1Desc.includes('BASE_NETWORK'))
     assert.ok(translations.en.phase1Desc.includes('wallet.dat'))
     assert.ok(translations.en.phase1Desc.includes('BIP324'))
-    assert.ok(translations.en.phase1Desc.includes('UPGRADE_HARDENING_V1–V4'))
-    assert.ok(translations.en.phase1Desc.includes('POWLKv4/SYBILV4'))
-    assert.ok(translations.en.phase1Desc.includes('ADAM_VRF_KEY_MATURITY=100'))
-    assert.ok(translations.en.phase1Desc.includes('nProUpRegCooldownBlocks=100'))
+    assert.ok(translations.en.phase1Desc.includes('OP_RETURN <"KTBRN">'))
+    assert.ok(translations.en.phase1Desc.includes('15–19 bit'))
+    assert.ok(translations.en.phase1Desc.includes('KTIP-0015'))
+    assert.ok(translations.en.phase1Desc.includes('rewarddb'))
 
+    assert.ok(translations.tr.phase1Desc.includes('BASE_NETWORK'))
     assert.ok(translations.tr.phase1Desc.includes('wallet.dat'))
     assert.ok(translations.tr.phase1Desc.includes('BIP324'))
-    assert.ok(translations.tr.phase1Desc.includes('UPGRADE_HARDENING_V1–V4'))
-    assert.ok(translations.tr.phase1Desc.includes('POWLKv4/SYBILV4'))
-    assert.ok(translations.tr.phase1Desc.includes('ADAM_VRF_KEY_MATURITY=100'))
-    assert.ok(translations.tr.phase1Desc.includes('nProUpRegCooldownBlocks=100'))
+    assert.ok(translations.tr.phase1Desc.includes('OP_RETURN <"KTBRN">'))
+    assert.ok(translations.tr.phase1Desc.includes('15–19 bit'))
+    assert.ok(translations.tr.phase1Desc.includes('KTIP-0015'))
+    assert.ok(translations.tr.phase1Desc.includes('rewarddb'))
 
-    assert.ok(translations.en.phase2Desc.includes('V4 M-4 PoSe'))
-    assert.ok(translations.en.phase2Desc.includes('60%/15'))
+    assert.ok(translations.en.phase2Desc.includes('UPGRADE_MODELD'))
+    assert.ok(translations.en.phase2Desc.includes('KTIP-0016'))
+    assert.ok(translations.en.phase2Desc.includes('50/30/20'))
     assert.ok(translations.en.phase2Desc.includes('4/5–11/15'))
+    assert.ok(translations.en.phase2Desc.includes('KTLQ'))
     assert.ok(translations.en.phase3Desc.includes('600'))
-    assert.ok(translations.tr.phase2Desc.includes('V4 M-4 PoSe'))
-    assert.ok(translations.tr.phase2Desc.includes('%60/15'))
+    assert.ok(translations.en.phase3Desc.includes('PoL 3x'))
+
+    assert.ok(translations.tr.phase2Desc.includes('UPGRADE_MODELD'))
+    assert.ok(translations.tr.phase2Desc.includes('KTIP-0016'))
+    assert.ok(translations.tr.phase2Desc.includes('%50/%30/%20'))
     assert.ok(translations.tr.phase2Desc.includes('4/5–11/15'))
+    assert.ok(translations.tr.phase2Desc.includes('KTLQ'))
     assert.ok(translations.tr.phase3Desc.includes('600'))
+    assert.ok(translations.tr.phase3Desc.includes('PoL 3x'))
 
     const serializedLower = JSON.stringify(translations).toLowerCase()
     for (const staleTerm of [
@@ -141,6 +167,9 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
       'v1.5.7.0',
       'v1.5.8.0',
       'adam_fair_coord_v4',
+      'adam_fair_coord_v5',
+      '>=55%',
+      '>=%55',
       'pre-model d',
       'model d öncesi',
       '4,800',
@@ -153,6 +182,25 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
       '45s anti-equivocation',
       '45 sn çifte imza',
       '7+1+3',
+      '8+2+3+2',
+      '15-seat',
+      '15 koltuk',
+      '15 equal seats',
+      '15 eşit koltuk',
+      '60% / 15',
+      '%60 / 15',
+      '60%/15',
+      '%60/15',
+      'option a',
+      'seçenek a',
+      'pow-lock',
+      '10 krista',
+      'v4 m-4 pose',
+      'upgrade_hardening',
+      'upgrade_fairness',
+      'upgrade_stake_min_depth',
+      'powlkv4',
+      'sybilv4',
       '3-of-5',
       '3/5–8/15',
       '40% / 11',

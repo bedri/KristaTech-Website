@@ -143,31 +143,31 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       assert.equal(amounts.producer, 15.81)
     })
 
-    it('activates uniform 93% Option A Model D 10/60/20/10 pool splits from block 200 onward', () => {
+    it('activates uniform 93% KTIP-0016 Model D 10/40/30/20 (50/30/20) pool splits from block 200 onward', () => {
       const splits = calculateModelDSplits(200)
       assert.equal(splits.dev, 7.0)
-      // Remaining = 93.0%
+      // Remaining = 93.0% (10% Passive MN + 40% Signer LLMQ + 30% ADAM Miners + 20% Producer)
       assert.equal(splits.mn, 9.3)
-      assert.equal(splits.participants, 55.8)
+      assert.equal(splits.quorum, 37.2)
+      assert.equal(splits.participants, 27.9)
       assert.equal(splits.producer, 18.6)
-      assert.equal(splits.quorum, 9.3)
       const sum = splits.dev + splits.mn + splits.quorum + splits.participants + splits.producer
       assert.equal(parseFloat(sum.toFixed(4)), 100)
 
       const amounts = calculateRewardAmounts(200)
       assert.equal(amounts.total, 17)
       assert.equal(amounts.mn, 1.581)
-      assert.equal(amounts.participants, 9.486)
+      assert.equal(amounts.quorum, 6.324)
+      assert.equal(amounts.participants, 4.743)
       assert.equal(amounts.producer, 3.162)
-      assert.equal(amounts.quorum, 1.581)
       assert.equal(amounts.dev, 1.19)
 
       const q2Amounts = calculateRewardAmounts(259202)
       assert.equal(q2Amounts.total, 16.6345)
       assert.equal(q2Amounts.mn, 1.547)
-      assert.equal(q2Amounts.participants, 9.2821)
+      assert.equal(q2Amounts.quorum, 6.188)
+      assert.equal(q2Amounts.participants, 4.641)
       assert.equal(q2Amounts.producer, 3.094)
-      assert.equal(q2Amounts.quorum, 1.547)
       assert.equal(q2Amounts.dev, 1.1644)
     })
   })

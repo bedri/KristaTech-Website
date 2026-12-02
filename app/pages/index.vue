@@ -91,17 +91,17 @@ const consensusSteps = computed(() =>
   locale.value === 'tr'
     ? [
         'Önceki bloktan VRF tohumu (rolling-seed) üretiliyor...',
-        '4.200:250:10 Orantılı Teminat VRF (ADAM_FAIR_COORD_V5, >=%55 MN tabanı) ile 15 koltuklu 8+2+3+2 Çift Kulvar komite seçiliyor...',
+        'ADAM_MN_COORD_V6 ile MN-tabanlı Koordinatör ve 10 koltuklu MN-dışı madenci komitesi (6 Coin-Lock + 4 Ücretsiz, eşik 5→3) seçiliyor...',
         '17 tek geçişli ASIC-dirençli bulmaca ve 4.080 3\'lü permütasyon doğrulanıyor (Hamsi/Fugue/Shabal)...',
-        'KTDIP3 BLS12-381 dinamik 4/5–11/15 LLMQ BFT imza payları (V4 M-4 PoSe) birleştiriliyor...',
-        'Blok doğrulandı ve KRISTA zincirine işlendi!'
+        'O(1) 99B BLS12-381 dinamik 4/5–11/15 LLMQ BFT imzaları ve gecikmeli "KTLQ" makbuzu birleştiriliyor...',
+        'Blok doğrulandı; net Model D payları KTIP-0015 rewarddb defterine işlendi!'
       ]
     : [
         'Generating VRF rolling-seed from previous block...',
-        'Electing 15-seat 8+2+3+2 Dual-Track committee via 4,200:250:10 Proportional Capital VRF (ADAM_FAIR_COORD_V5, >=55% MN floor)...',
+        'Electing MN-only Coordinator via ADAM_MN_COORD_V6 and 10-seat miner committee (6 Coin-Lock + 4 Free Entry, threshold 5→3)...',
         'Verifying 17 uniform ASIC-resistant puzzles & 4,080 3-permutations (Hamsi/Fugue/Shabal)...',
-        'Aggregating KTDIP3 BLS12-381 dynamic 4/5–11/15 LLMQ BFT signature shares (V4 M-4 PoSe)...',
-        'Block verified and committed to KRISTA chain!'
+        'Aggregating O(1) 99B BLS12-381 dynamic 4/5–11/15 LLMQ BFT signatures & lag-1 "KTLQ" receipt...',
+        'Block verified and Model D payouts credited deterministically to KTIP-0015 rewarddb!'
       ]
 )
 
@@ -233,6 +233,14 @@ const allocationRows = computed(() => [
     barClass: 'bg-[#7695CD]'
   },
   {
+    key: 'quorum',
+    label: t('quorumReward'),
+    percent: splitPercentages.value.quorum,
+    amount: quorumRewardAmount.value,
+    dotClass: 'bg-[#a4bce8]',
+    barClass: 'bg-[#a4bce8]'
+  },
+  {
     key: 'participants',
     label: t('participantsReward'),
     percent: splitPercentages.value.participants,
@@ -247,14 +255,6 @@ const allocationRows = computed(() => [
     amount: producerRewardAmount.value,
     dotClass: 'bg-[#F5897C]',
     barClass: 'bg-[#F5897C]'
-  },
-  {
-    key: 'quorum',
-    label: t('quorumReward'),
-    percent: splitPercentages.value.quorum,
-    amount: quorumRewardAmount.value,
-    dotClass: 'bg-[#a4bce8]',
-    barClass: 'bg-[#a4bce8]'
   },
   {
     key: 'dev',
@@ -280,11 +280,13 @@ const chainSpecs = computed(() => {
     },
     {
       label: isTr ? 'Madencilik Algoritmaları' : 'Mining Algorithms',
-      value: isTr ? '17 Tek Geçişli + 4.080 3\'lü Permütasyon (Hamsi, Fugue...; X11KVS PoW Kayıt)' : '17 Uniform + 4,080 3-Permutations (Hamsi, Fugue...; X11KVS PoW Reg)'
+      value: isTr
+        ? '17 Tek Geçişli + 4.080 3\'lü Permütasyon (Hamsi, Fugue...; Uyarlanabilir 15–19 bit HashX11KVS Kayıt)'
+        : '17 Uniform + 4,080 3-Permutations (Hamsi, Fugue...; Adaptive 15–19 bit HashX11KVS Reg)'
     },
     {
       label: isTr ? 'Kriptografik İmza ve Eğri' : 'Cryptographic Curve & Signatures',
-      value: 'secp256k1 + BLS12-381 (blst) • BIP324 P2P v2'
+      value: 'secp256k1 + BLS12-381 (O(1) blst) • BIP324 P2P v2 • SIMD SHA256'
     },
     {
       label: isTr ? 'Hedef Blok Süresi' : 'Target Block Spacing',
@@ -300,21 +302,27 @@ const chainSpecs = computed(() => {
     },
     {
       label: isTr ? 'Akıllı Sözleşme Katmanı' : 'Smart Contract Layer',
-      value: 'MESCAL v2 • Taproot (kt1p... Bech32m) • CScript • BIP174 PSBT'
+      value: 'MESCAL v2 • SegWit (kt1q...) & Taproot (kt1p...) • OP_CHECKSIGADD • PSBT'
+    },
+    {
+      label: isTr ? 'Ödül Defteri ve UTXO Hijyeni' : 'Reward Ledger & UTXO Hygiene',
+      value: isTr
+        ? 'KTIP-0015 rewarddb (4,20 KRISTA / 24 sa aktarım) • OP_RETURN <"KTBRN"> • 240-Blok Hazine'
+        : 'KTIP-0015 rewarddb (4.20 KRISTA / 24h auto-flush) • OP_RETURN <"KTBRN"> • 240-Block Treasury'
     },
     {
       label: isTr ? 'Protokol ve Çekirdek Sürüm' : 'Protocol & Core Release',
-      value: 'v2.0.0.1 (Proto 71001 • Hardening V4 • 8 MB / 30s • BIP324)'
+      value: 'v2.3.0.0 (Proto 71008 • 3-Enum Upgrades • 8 MB / 30s • SegWit • BIP324)'
     },
     {
       label: isTr ? 'Adres Ön Eki ve DNS Seeder' : 'Address Prefix & DNS Seeder',
-      value: 'KT / kt1p (Taproot) • P2P 27999 • seeder.kristalteknoloji.com'
+      value: 'KT / kt1q (SegWit) / kt1p (Taproot) • P2P 27999 • seeder.kristalteknoloji.com'
     },
     {
       label: isTr ? 'Cüzdan ve Ekosistem Ailesi' : 'Wallet & Ecosystem Suite',
       value: isTr
-        ? 'Qt Core v2.0.0.1 (Ana Sekmeler + MORE ▾ menüsü, isteğe bağlı "Pin advanced tabs to top bar" ayarı) • Light/PWA • Mobil • Tarayıcı MV3 • Electrum SPV'
-        : 'Qt Core v2.0.0.1 (Primary Tabs + MORE ▾ overflow menu, optional "Pin advanced tabs to top bar" setting) • Light/PWA • Mobile • Browser MV3 • Electrum SPV'
+        ? 'Qt Core v2.3.0.0 (Canlı Accruing Ödül + MORE ▾ menüsü, "Pin advanced tabs to top bar") • Light/PWA • Mobil • MV3 • Electrum'
+        : 'Qt Core v2.3.0.0 (Live Accruing UI + MORE ▾ overflow menu, "Pin advanced tabs to top bar") • Light/PWA • Mobile • MV3 • Electrum'
     }
   ]
 })
@@ -339,38 +347,38 @@ const researchPapers = computed(() => {
       accent: 'coral',
       title: isTr ? 'ADAM Konsensüs Protokolü' : 'ADAM Consensus Specification',
       desc: isTr
-        ? 'Doğrulanabilir Rastgele İşlevler (VRF), 15 koltuklu 8+2+3+2 Çift Kulvar komitesi (eşik 8), 4.200:250:10 Orantılı VRF (ADAM_FAIR_COORD_V5, >=%55 MN), ADAM_VRF_KEY_MATURITY=100 ve 17 algoritma.'
-        : 'Verifiable Random Functions (VRF), 15-seat 8+2+3+2 Dual-Track committee (threshold 8), 4,200:250:10 Proportional VRF (ADAM_FAIR_COORD_V5, >=55% MN), ADAM_VRF_KEY_MATURITY=100, and 17 uniform algos.',
+        ? 'Doğrulanabilir Rastgele İşlevler (VRF), 10 koltuklu MN-dışı madenci komitesi (6 Coin-Lock + 4 Ücretsiz, eşik 5→3), ADAM_MN_COORD_V6, ADAM_VRF_KEY_MATURITY=100 ve 17 algoritma.'
+        : 'Verifiable Random Functions (VRF), 10-seat non-MN miner committee (6 Coin-Lock + 4 Free Entry, threshold 5→3), ADAM_MN_COORD_V6, ADAM_VRF_KEY_MATURITY=100, and 17 uniform algos.',
       href: `${base}/${isTr ? 'ADAM_Consensus_TR.md' : 'ADAM_Consensus.md'}`
     },
     {
       code: 'DOC-03',
-      badge: 'BLST QUORUM',
+      badge: 'O(1) BLST',
       accent: 'cobalt',
       title: isTr ? 'Proof of BLS (PoBLS) Konsensüsü' : 'Proof of BLS (PoBLS) Consensus',
       desc: isTr
-        ? 'Supranational/blst üzerinde KTDIP3 BLS12-381, 4/5–11/15 BFT dinamik LLMQ kesinliği (25 sn slot-hizalı çifte imza koruması), yalnızca imzacıya %10 ödül ve V4 M-4 PoSe puanlaması.'
-        : 'KTDIP3 BLS12-381 via supranational/blst, dynamic 4/5–11/15 BFT LLMQ finality (25s slot-aligned anti-equivocation), signer-only 10% rewards, and V4 M-4 PoSe scoring.',
+        ? 'Supranational/blst üzerinde KTDIP3 BLS12-381, O(1) 99B birleşik 4/5–11/15 BFT LLMQ kesinliği (25 sn slot-hizalı çifte imza koruması), yalnızca imzacıya gecikmeli "KTLQ" %40 ödül ve güncellenmiş MN PoSe (-5/0/+5).'
+        : 'KTDIP3 BLS12-381 via supranational/blst, O(1) 99B aggregated 4/5–11/15 BFT LLMQ finality (25s slot-aligned anti-equivocation), signer-only lag-1 "KTLQ" 40% rewards, and updated MN PoSe (-5/0/+5).',
       href: `${base}/${isTr ? 'PoBLS_Consensus_TR.md' : 'PoBLS_Consensus.md'}`
     },
     {
       code: 'DOC-04',
-      badge: 'MESCAL v2 / P2TR',
+      badge: 'MESCAL v2',
       accent: 'coral',
       title: isTr ? 'MESCAL v2 Akıllı Sözleşmeleri' : 'MESCAL v2 Smart Contracts',
       desc: isTr
-        ? 'Taproot (kt1p... Bech32m) ve CScript (CMescal), 3 panelli JSON/YAML tasarımcı, BIP174 PSBT, Coin-Lock, Zaman Kilidi, CSV vesting ve HTLC.'
-        : 'Taproot (kt1p... Bech32m) & CScript (CMescal), 3-pane JSON/YAML designer, BIP174 PSBT, Coin-Lock, Time-Lock, CSV vesting & HTLC.',
+        ? 'SegWit (kt1q...), Taproot (kt1p... Bech32m), Tapscript OP_CHECKSIGADD ve CScript (CMescal), 3 panelli tasarımcı, BIP174 PSBT, 250 KRISTA Coin-Lock, CSV hak ediş ve HTLC.'
+        : 'SegWit (kt1q...), Taproot (kt1p... Bech32m), Tapscript OP_CHECKSIGADD & CScript (CMescal), 3-pane designer, BIP174 PSBT, 250 KRISTA Coin-Lock, CSV vesting & HTLC.',
       href: `${base}/${isTr ? 'MESCAL_TR.md' : 'MESCAL.md'}`
     },
     {
       code: 'DOC-05',
-      badge: 'MODEL D',
+      badge: 'MODEL D 50/30/20',
       accent: 'cobalt',
       title: isTr ? 'Token Ekonomisi Çalışması' : 'Tokenomics & Model D Study',
       desc: isTr
-        ? 'Seçenek A Model D: %10 pasif MN, %60 eşit doğrulayıcı komitesi (%60/15 = %4,00/koltuk), %20 üretici (%17 PoS+%3 Koord.), %10 imzacı-odaklı LLMQ ve %50/%50 yakım/hazine.'
-        : 'Option A Model D: 10% MN, 60% committee (60%/15 = 4.00%/seat), 20% producer (17%+3%), 10% signer-only LLMQ, and 50/50 burn/treasury.',
+        ? 'KTIP-0016 %50/%30/%20 Model D: %10 pasif MN + %40 yalnızca imzacı LLMQ, %30 10-koltuk ADAM (%3,00/koltuk), %20 üretici (%17 Staker+%3 Koord.), KTIP-0015 rewarddb ve %50/%50 OP_RETURN <"KTBRN"> yakım/hazine.'
+        : 'KTIP-0016 50/30/20 Model D: 10% passive MN + 40% signer-only LLMQ, 30% 10-seat ADAM (3.00%/seat), 20% producer (17%+3%), KTIP-0015 rewarddb, and 50/50 OP_RETURN <"KTBRN"> burn/treasury.',
       href: `${base}/${isTr ? 'Tokenomics_Study_TR.md' : 'Tokenomics_Study.md'}`
     },
     {
@@ -385,22 +393,22 @@ const researchPapers = computed(() => {
     },
     {
       code: 'DOC-07',
-      badge: '250 / 10 KRISTA',
+      badge: '250 / 0 KRISTA',
       accent: 'cobalt',
       title: isTr ? 'Madenci Kaydı Rehberi' : 'Miner Registration Guide',
       desc: isTr
-        ? '250 KRISTA Coin-Lock, 10 KRISTA PoW-Lock (2.880 blok CLTV), ve Blok 1+ kalıcı 0 KRISTA Açık PoW kayıt adımları.'
-        : 'Step-by-step operator guide for 250 KRISTA Coin-Lock, 10 KRISTA PoW-Lock (2,880-block CLTV), and Block 1+ permanent 0 KRISTA Open PoW.',
+        ? '250 KRISTA Coin-Lock (2.880 blok CLTV, 100+ onay) ve uyarlanabilir 15–19 bit HashX11KVS kullanan kalıcı 0 KRISTA Ücretsiz Giriş PoW (20-blok tazelik, 240-blok kiralama, 240 kapasite) kayıt adımları.'
+        : 'Step-by-step operator guide for 250 KRISTA Coin-Lock (2,880-block CLTV, 100+ conf) and Block 1+ permanent 0 KRISTA Free Entry PoW (adaptive 15–19 bit HashX11KVS, 20-block challenge, 240-block lease, cap 240).',
       href: `${base}/${isTr ? 'Miner_Registration_TR.md' : 'Miner_Registration.md'}`
     },
     {
       code: 'DOC-08',
-      badge: 'AUDIT',
+      badge: 'AUDIT S1–S4',
       accent: 'coral',
       title: isTr ? 'Protokol Güvenlik Denetimi' : 'Protocol Security Audit',
       desc: isTr
-        ? 'Faz 1–4 güvenlik sertleştirmesi (UPGRADE_HARDENING_V4), BIP324 P2P v2, HeadersSyncState, şifreli wallet BLS anahtarları, POWLKv4/SYBILV4 ve MESCAL/Taproot doğrulaması.'
-        : 'Phases 1–4 hardening (UPGRADE_HARDENING_V4), BIP324 P2P v2, HeadersSyncState, encrypted wallet BLS key storage, POWLKv4/SYBILV4, and MESCAL/Taproot checks.',
+        ? 'BASE_NETWORK ve S1–S4 güvenlik sertleştirmesi, BIP324 P2P v2, HeadersSyncState, SIMD SHA256, şifreli wallet.dat BLS anahtarları, O(1) BLST ve MESCAL/Taproot/sigops doğrulaması.'
+        : 'BASE_NETWORK & S1–S4 security hardening, BIP324 P2P v2, HeadersSyncState, SIMD SHA256, encrypted wallet.dat BLS keys, O(1) BLST, and MESCAL/Taproot/sigops checks.',
       href: `${base}/${isTr ? 'Security_Audit_TR.md' : 'Security_Audit.md'}`
     },
     {
@@ -409,8 +417,8 @@ const researchPapers = computed(() => {
       accent: 'cobalt',
       title: isTr ? 'ADAM Güvenlik Analizi' : 'ADAM Security Analysis',
       desc: isTr
-        ? '4.200:250:10 Orantılı VRF (ADAM_FAIR_COORD_V5 >=%55 MN tabanı), 2-koltuk Coin-Lock, ADAM_VRF_KEY_MATURITY=100, POWLKv4/SYBILV4 240-anahtar 15-bit HashX11KVS Sybil savunması ve canlılık garantileri.'
-        : 'Threat model covering 4,200:250:10 Proportional VRF (ADAM_FAIR_COORD_V5 >=55% MN floor), 2-seat Coin-Lock, ADAM_VRF_KEY_MATURITY=100, POWLKv4/SYBILV4 240-key 15-bit HashX11KVS Sybil defense, and liveness.',
+        ? 'KTIP-0016 3 katmanlı rol ayrımı (ADAM_MN_COORD_V6, MN-dışı 6 Coin-Lock + 4 Ücretsiz komite), ADAM_VRF_KEY_MATURITY=100, uyarlanabilir 15–19 bit HashX11KVS (240 kapasite) ve 45s→60s→120s canlılık garantileri.'
+        : 'Threat model covering KTIP-0016 3-tier role separation (ADAM_MN_COORD_V6, 6 Coin-Lock + 4 Free Entry committee), ADAM_VRF_KEY_MATURITY=100, adaptive 15–19 bit HashX11KVS (cap 240), and 45s→60s→120s liveness.',
       href: `${base}/${isTr ? 'ADAM_Security_Analysis_TR.md' : 'ADAM_Security_Analysis.md'}`
     },
     {
@@ -419,18 +427,18 @@ const researchPapers = computed(() => {
       accent: 'coral',
       title: isTr ? 'MPA ve PoMBL Konsensüsü' : 'MPA & PoMBL Consensus',
       desc: isTr
-        ? 'MPA (canlı PoL 3x, PoS 1x), 4.080 3’lü permütasyon zorluk ağırlıkları, protokol yakım muhasebesi ve ikili imza (PoMBL) kuralları.'
-        : 'MPA weights (live PoL 3x, PoS 1x), 4,080 3-permutation difficulties, protocol burn accounting, and dual-signature PoMBL verification.',
+        ? 'MPA (Canlı PoL 3x, PoS 1x), 4.080 3’lü permütasyon zorluk ağırlıkları, OP_RETURN <"KTBRN"> sıfır-UTXO yakım muhasebesi ve ikili imza (PoMBL) kuralları.'
+        : 'MPA weights (Live PoL 3x, PoS 1x), 4,080 3-permutation difficulties, zero-UTXO OP_RETURN <"KTBRN"> burn accounting, and dual-signature PoMBL verification.',
       href: `${base}/${isTr ? 'MPA_Consensus_TR.md' : 'MPA_Consensus.md'}`
     },
     {
       code: 'DOC-11',
-      badge: 'KTIP 01–14',
+      badge: 'KTIP 01–16',
       accent: 'cobalt',
       title: isTr ? 'KristaTech İyileştirme Önerileri (KTIP)' : 'KristaTech Improvement Proposals (KTIPs)',
       desc: isTr
-        ? 'KTIP-0014 (KTDIP3, wallet.dat mnmeta), KTIP-0012 (BIP324, HeadersSyncState, PSBT), KTIP-0013 (Paylaşımlı MN), KTIP-0008 (MESCAL Taproot) ve 4.200:250:10 Orantılı VRF.'
-        : 'KTIP-0014 (KTDIP3, wallet.dat mnmeta), KTIP-0012 (BIP324, HeadersSyncState, PSBT), KTIP-0013 (Shared MNs), KTIP-0008 (MESCAL Taproot) & 4,200:250:10 Proportional VRF.',
+        ? 'KTIP-0016 (3 katmanlı roller, %50/%30/%20 Model D), KTIP-0015 (rewarddb ödül defteri), KTIP-0014 (KTDIP3), KTIP-0012 (BIP324, HeadersSyncState, PSBT) ve KTIP-0008 (MESCAL Taproot).'
+        : 'KTIP-0016 (3-tier roles, 50/30/20 Model D), KTIP-0015 (rewarddb accrued ledger), KTIP-0014 (KTDIP3), KTIP-0012 (BIP324, HeadersSyncState, PSBT) & KTIP-0008 (MESCAL Taproot).',
       href: 'https://github.com/bedri/KristaTech-KRISTA/tree/develop/doc/ktips'
     },
     {
@@ -439,8 +447,8 @@ const researchPapers = computed(() => {
       accent: 'coral',
       title: isTr ? 'KRISTA vs DASH Karşılaştırması' : 'KRISTA vs DASH Comparison',
       desc: isTr
-        ? 'KTDIP3 deterministik MN, dinamik LLMQ quorum yapısı, MESCAL v2 Taproot sözleşmeleri ve eşit paylaşımlı Model D ekonomisinin karşılaştırması.'
-        : 'Architectural benchmark of KTDIP3 deterministic MNs, dynamic LLMQs, MESCAL v2 Taproot contracts, and Equal-Pay Model D.',
+        ? 'KTDIP3 deterministik MN, O(1) dinamik BLS LLMQ quorum yapısı, MESCAL v2 SegWit/Taproot sözleşmeleri ve KTIP-0015/0016 Model D ekonomisinin karşılaştırması.'
+        : 'Architectural benchmark of KTDIP3 deterministic MNs, O(1) dynamic LLMQs, MESCAL v2 SegWit/Taproot contracts, and KTIP-0015/0016 Model D economics.',
       href: `${base}/${isTr ? 'KRISTA%20vs%20DASH_TR.md' : 'KRISTA%20vs%20DASH.md'}`
     }
   ]
@@ -473,7 +481,7 @@ const researchPapers = computed(() => {
             </span>
             <span class="hidden sm:inline text-cobalt-200 dark:text-slate-700">•</span>
             <span class="hidden sm:inline text-xs font-mono text-slate-500 dark:text-slate-400">
-              Core v2.0.0.1
+              Core v2.3.0.0 • Proto 71008
             </span>
           </div>
 
@@ -546,12 +554,12 @@ const researchPapers = computed(() => {
               <span class="text-xs text-slate-500 dark:text-slate-400">{{ locale === 'tr' ? '4.080 3-Permütasyon' : '4,080 3-Permutations' }}</span>
             </div>
             <div class="px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-900/75 border border-cobalt-200/60 dark:border-slate-800">
-              <span class="block text-xs font-mono font-bold text-cobalt-700 dark:text-cobalt-300">BLST QUORUM</span>
-              <span class="text-xs text-slate-500 dark:text-slate-400">BLS12-381 PoBLS</span>
+              <span class="block text-xs font-mono font-bold text-cobalt-700 dark:text-cobalt-300">O(1) BLST</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">BLS12-381 KTLQ LLMQ</span>
             </div>
             <div class="px-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-900/75 border border-cobalt-200/60 dark:border-slate-800">
-              <span class="block text-xs font-mono font-bold text-coral-600 dark:text-coral-300">MESCAL v2</span>
-              <span class="text-xs text-slate-500 dark:text-slate-400">Taproot (kt1p...) &amp; PSBT</span>
+              <span class="block text-xs font-mono font-bold text-coral-600 dark:text-coral-300">SEGWIT + P2TR</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">kt1q / kt1p • MESCAL v2</span>
             </div>
           </div>
         </div>
@@ -600,7 +608,7 @@ const researchPapers = computed(() => {
                     </span>
                     <div class="min-w-0">
                       <span class="text-sm font-bold text-slate-800 dark:text-white block">ADAM Consensus Engine</span>
-                      <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">VRF Rolling-Seed • 8+2+3+2 Dual-Track (15 Seats) + 1 Coord</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">VRF Rolling-Seed • 10-Seat (6 Coin-Lock + 4 Free) + MN Coord</span>
                     </div>
                   </div>
                   <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200/70 dark:border-slate-700 shrink-0">
@@ -616,7 +624,7 @@ const researchPapers = computed(() => {
                     </span>
                     <div class="min-w-0">
                       <span class="text-sm font-bold text-slate-800 dark:text-white block">PoBLS Threshold Lottery</span>
-                      <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">KTDIP3 BLS12-381 • Dynamic LLMQ • BIP324</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">KTDIP3 O(1) BLS12-381 • 40% KTLQ LLMQ • BIP324</span>
                     </div>
                   </div>
                   <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-coral-700 dark:text-coral-300 border border-coral-200/70 dark:border-slate-700 shrink-0">
@@ -632,7 +640,7 @@ const researchPapers = computed(() => {
                     </span>
                     <div class="min-w-0">
                       <span class="text-sm font-bold text-slate-800 dark:text-white block">MESCAL v2 Smart Contracts</span>
-                      <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">Taproot (kt1p...) • CScript • 250 / 10 Lock</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400 block truncate">SegWit (kt1q...) &amp; Taproot (kt1p...) • OP_CHECKSIGADD</span>
                     </div>
                   </div>
                   <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200/70 dark:border-slate-700 shrink-0">
@@ -686,7 +694,7 @@ const researchPapers = computed(() => {
             {{ masternodesCount.toLocaleString() }}
           </div>
           <p class="text-xs text-cobalt-700 dark:text-cobalt-300 font-semibold mt-2">
-            {{ locale === 'tr' ? '4.200 KRISTA • %10 Pasif + %32 Eşit (8×%4) + %10 LLMQ • KTDIP3' : '4,200 KRISTA • 10% Passive + 32% Equal (8×4%) + 10% LLMQ • KTDIP3' }}
+            {{ locale === 'tr' ? '4.200 KRISTA • %10 Pasif + %40 LLMQ (%50 Net) + %3 PoS Koord. • KTDIP3' : '4,200 KRISTA • 10% Passive + 40% LLMQ (50% Net) + 3% PoS Coord • KTDIP3' }}
           </p>
         </div>
 
@@ -746,7 +754,7 @@ const researchPapers = computed(() => {
             17 <span class="text-base font-bold text-slate-400">ALGO + BLST</span>
           </div>
           <p class="text-xs text-coral-600 dark:text-coral-300 font-semibold mt-2">
-            {{ locale === 'tr' ? '17 Algoritma (4.080 3-Perm) • KTDIP3 LLMQ • BIP324' : '17 Uniform Algo (4,080 3-Perm) • KTDIP3 LLMQ • BIP324' }}
+            {{ locale === 'tr' ? '17 Algoritma (4.080 3-Perm) • O(1) KTDIP3 LLMQ • SegWit • BIP324' : '17 Uniform Algo (4,080 3-Perm) • O(1) KTDIP3 LLMQ • SegWit • BIP324' }}
           </p>
         </div>
       </div>
@@ -868,6 +876,7 @@ const researchPapers = computed(() => {
             <div class="flex flex-wrap gap-1.5 pt-1">
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">supranational/blst</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">KTDIP3 (wallet.dat)</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">O(1) 99B KTLQ</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">BIP324 P2P v2</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300 font-semibold">4/5–11/15 LLMQ</span>
             </div>
@@ -928,9 +937,10 @@ const researchPapers = computed(() => {
               {{ t('mescalDesc') }}
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">Taproot (kt1p...)</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">SegWit (kt1q...) &amp; Taproot (kt1p...)</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300 font-semibold">250 KRISTA Coin-Lock</span>
-              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">10 KRISTA PoW-Lock</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">0 KRISTA Free Entry</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">OP_CHECKSIGADD</span>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-cobalt-800 dark:text-slate-300 border border-cobalt-200/60 dark:border-slate-700">BIP174 PSBT</span>
             </div>
           </div>
@@ -1095,7 +1105,7 @@ const researchPapers = computed(() => {
               {{ t('nodeTiersTitle') }}
             </h3>
             <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300">
-              MODEL D ROLES
+              KTIP-0016 • 3-TIER ROLES
             </span>
           </div>
 
@@ -1112,25 +1122,25 @@ const researchPapers = computed(() => {
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {{ locale === 'tr'
-                  ? 'KTDIP3 deterministik kimlik (wallet.dat mnmeta, masternode.conf emekli, 1-tık kurulum), dinamik 4/5–11/15 BFT LLMQ quorum imzaları (V4 M-4 PoSe) ve doğrulayıcı komite hizmetlerini yürütür. Model D kapsamında %10 Pasif + %32 (8 × %4,00) Eşit Ücretli Komite + %10 Yalnızca İmzacı LLMQ alır.'
-                  : 'Provides KTDIP3 deterministic validation (wallet.dat mnmeta, masternode.conf retired, 1-click setup), dynamic 4/5–11/15 BFT LLMQ signing (V4 M-4 PoSe), and committee duties. Receives 10% Passive + 32% (8 × 4.00%) Equal-Pay Committee + 10% Signer-Only LLMQ under Model D.' }}
+                  ? 'KTDIP3 deterministik kimlik (wallet.dat mnmeta, tek IP çoklu MN, 1-tık kurulum) ile yalnızca dinamik 4/5–11/15 BFT LLMQ kesinliği ve ADAM_MN_COORD_V6 (+45 sn XOR yedek) PoBLS Koordinatörlüğü görevlerini üstlenir; madenci havuzundan tamamen ayrıktır. Model D’de %10 Pasif MN + %40 Yalnızca İmzacı "KTLQ" LLMQ (%50 Net) + %3 PoS Koord. payını KTIP-0015 rewarddb üzerinden alır.'
+                  : 'Dedicated strictly to KTDIP3 finality (wallet.dat mnmeta, multi-MN single IP, 1-click setup), dynamic 4/5–11/15 BFT LLMQ signing, and ADAM_MN_COORD_V6 (+45s XOR fallback) PoBLS Coordinator duties — excluded from minerPool. Earns 10% Passive MN + 40% Signer-Only "KTLQ" LLMQ (50% Net) + 3% PoS Coord via KTIP-0015 rewarddb.' }}
               </p>
             </div>
 
-            <!-- Tier 2: Coin-Lock & Open PoW Miners -->
+            <!-- Tier 2: Coin-Lock & Free Entry Miners -->
             <div class="tonal-panel p-5 rounded-2xl border-l-4 border-l-[#F5897C] space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-extrabold text-base text-slate-800 dark:text-white">
-                  {{ locale === 'tr' ? '2. Coin-Lock ve Açık PoW Madencileri' : '2. Coin-Lock & Open PoW Miners' }}
+                  {{ locale === 'tr' ? '2. Coin-Lock ve Ücretsiz PoW Madencileri' : '2. Coin-Lock & Free Entry Miners' }}
                 </span>
                 <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-900 text-coral-600 dark:text-coral-300 border border-coral-200/70 dark:border-slate-700">
-                  250 / 10 / 0 KRISTA • 2,880 {{ locale === 'tr' ? 'Blok CLTV' : 'CLTV' }}
+                  250 / 0 KRISTA • {{ locale === 'tr' ? '10 Koltuk' : '10 Seats' }}
                 </span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {{ locale === 'tr'
-                  ? 'Eşit Paylaşımlı %60/15 (%4,00/koltuk) komitesinde 2 Coin-Lock (250 KRISTA) + 3 Fonlu 10 KRISTA PoW-Lock + 2 kalıcı Blok 1+ 0 KRISTA Zero-Coin Açık PoW (240 anahtar 15-bit HashX11KVS, POWLKv4/SYBILV4, ADAM_VRF_KEY_MATURITY=100) ile 4.200:250:10 Orantılı VRF (ADAM_FAIR_COORD_V5 >=%55 MN) katılımcısıdır.'
-                  : 'Shares the Equal-Pay 60%/15 (4.00%/seat) committee via 2 Coin-Lock (250 KRISTA) + 3 Funded 10 KRISTA PoW-Lock + 2 permanent Block 1+ 0 KRISTA Zero-Coin Open PoW seats (240-key 15-bit HashX11KVS, POWLKv4/SYBILV4, ADAM_VRF_KEY_MATURITY=100) under 4,200:250:10 Proportional VRF (ADAM_FAIR_COORD_V5 >=55% MN).' }}
+                  ? 'MN-dışı 10 koltuklu ADAM madenci komitesi (%30 / 10 = %3,00/koltuk; eşik 5→3): 6 Coin-Lock (250 KRISTA 2.880 blok CLTV, 100+ onaylı girdi, %18 net) + 4 kalıcı Ücretsiz Giriş (0 KRISTA, uyarlanabilir 15–19 bit HashX11KVS, 20 blok tazelik, 240 blok kiralama, 240 kapasite, %12 net) koltuklarını çift yönlü taşma ve KTIP-0015 rewarddb ödemesiyle paylaşır.'
+                  : 'Shares the 10-seat non-MN ADAM miner committee (30% / 10 = 3.00%/seat; threshold 5→3) via 6 Coin-Lock (250 KRISTA 2,880-block CLTV, 100+ conf inputs, 18% net) + 4 permanent Free Entry (0 KRISTA, adaptive 15–19 bit HashX11KVS, 20-block challenge, 240-block lease, cap 240, 12% net) seats with bidirectional spillover and KTIP-0015 rewarddb accrual.' }}
               </p>
             </div>
 
@@ -1141,13 +1151,13 @@ const researchPapers = computed(() => {
                   {{ locale === 'tr' ? '3. PoS Staker (PoS 1x, Canlı PoL 3x)' : '3. PoS Staker (PoS 1x, Live PoL 3x)' }}
                 </span>
                 <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-900 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200/70 dark:border-slate-700">
-                  {{ locale === 'tr' ? 'Blok 200+ Aktif' : 'Active Block 200+' }}
+                  {{ locale === 'tr' ? 'Blok 200+ / 601+ Olgunluk' : 'Block 200+ / 601+ Mature' }}
                 </span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {{ locale === 'tr'
-                  ? 'Blok 200+ aktif (Seçenek A Model D\'de %20 Üretici: %17 Staker + %100 ücret + %3 Koord.; canlı CLTV kilidi koruyan PoL 3x ağırlık; Blok 200 UPGRADE_STAKE_MIN_DEPTH_V2 ile 600 onay olgunluğu).'
-                  : 'Active from Block 200 (20% Producer in Option A Model D: 17% Staker + 100% fees + 3% Coord) with live lock-preserving PoL 3x weight and 600-conf maturity from Block 200 (UPGRADE_STAKE_MIN_DEPTH_V2).' }}
+                  ? 'UPGRADE_MODELD (Blok 200+) ile aktif; %20 Üretici payını %17 anında Staker (+ %100 PoS ücretleri) ve rewarddb’de biriken %3 MN Koord. olarak böler. Kendini yenileyen canlı CLTV kilitli PoL 3x ağırlık ve 600-onay olgunluğu (Blok 601+) sunar.'
+                  : 'Active under UPGRADE_MODELD (Block 200+), splitting the 20% Producer reward into 17% immediate Staker (+ 100% PoS fees) and 3% accrued MN Coord via rewarddb, with live self-renewing CLTV PoL 3x weight and 600-conf maturity at Block 601+.' }}
               </p>
             </div>
           </div>
@@ -1214,8 +1224,8 @@ const researchPapers = computed(() => {
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {{ locale === 'tr'
-                ? '4/5–11/15 BFT LLMQ yönetimli Geliştirici Hazine Fonu (%7.0) ayrıldıktan sonra kalan %93.0 net havuz Blok 200 itibarıyla birleşik Seçenek A Model D kapsamında %10 / %60 (%60/15 = %4,00 eşit) / %20 (%17 Staker [Blok 200 UPGRADE_STAKE_MIN_DEPTH_V2 ile 600 onay derinliği] + %3 Koord. + %100 PoS ücreti) / %10 (yalnızca aktif LLMQ imzacıları) oranlarıyla dağıtılır; sahipsiz paylar %50 Yakım / %50 Hazine olarak bölünür.'
-                : 'After the 4/5–11/15 BFT LLMQ-governed Developer Fund (7.0%), the uniform 93.0% net pool distributes 10% / 60% (60/15 = 4.00% equal per seat) / 20% (17% Staker [600-conf maturity via Block 200 UPGRADE_STAKE_MIN_DEPTH_V2] + 3% Coord + 100% PoS fees) / 10% (signer-only dynamic LLMQ) from Block 200 onward under unified Option A Model D, with unclaimed shares split 50% Burn / 50% Treasury.' }}
+                ? '4/5–11/15 BFT LLMQ yönetimli Geliştirici Hazine Fonu (%7.0; 240 blokluk durumsal olmayan dönemler) ayrıldıktan sonra kalan %93.0 net havuz UPGRADE_MODELD (KTIP-0016) kapsamında %10 Pasif MN + %40 Yalnızca İmzacı "KTLQ" LLMQ (%50 MN) / %30 10-koltuk ADAM Madencileri (%3,00/koltuk) / %20 Üretici (%17 Staker + %3 MN Koord. + %100 PoS ücreti) oranlarıyla dağıtılır. Paylar KTIP-0015 rewarddb defterinde (4,20 KRISTA / 24 sa) birikir; sahipsiz paylar %50 OP_RETURN ("KTBRN") Yakım / %50 Birikimli Hazine olarak bölünür.'
+                : 'After the 4/5–11/15 BFT LLMQ-governed Developer Fund (7.0% via stateless 240-block epochs), the 93.0% net pool distributes under UPGRADE_MODELD (KTIP-0016) as 10% Passive MN + 40% Signer-Only "KTLQ" LLMQ (50% MN) / 30% 10-seat ADAM Miners (3.00%/seat) / 20% Producer (17% Staker + 3% MN Coord + 100% PoS fees). Shares accrue in KTIP-0015 rewarddb (4.20 KRISTA / 24h auto-flush), with unclaimed shares split 50% zero-UTXO burn / 50% accrued Treasury.' }}
             </p>
           </div>
         </div>
@@ -1390,7 +1400,7 @@ const researchPapers = computed(() => {
             </p>
           </div>
           <div class="pt-4 mt-6 border-t border-cobalt-200/50 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>X11KVS + MESCAL + KTDIP3</span>
+            <span>BASE_NETWORK • SegWit • rewarddb</span>
             <span class="text-cobalt-600 dark:text-cobalt-400 font-bold">100%</span>
           </div>
         </div>
@@ -1422,7 +1432,7 @@ const researchPapers = computed(() => {
             </p>
           </div>
           <div class="pt-4 mt-6 border-t border-cobalt-200/50 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>Model D + PoMBL v12</span>
+            <span>UPGRADE_MODELD • 50/30/20</span>
             <span class="text-cobalt-600 dark:text-cobalt-400 font-bold">
               {{ currentBlock >= 200 ? '100%' : `${Math.floor((currentBlock / 200) * 100)}%` }}
             </span>
@@ -1456,7 +1466,7 @@ const researchPapers = computed(() => {
             </p>
           </div>
           <div class="pt-4 mt-6 border-t border-cobalt-200/50 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>PoS 600-Conf • LLMQ</span>
+            <span>PoS 600-Conf • Live PoL 3x</span>
             <span class="text-coral-600 dark:text-coral-400 font-bold">
               {{ currentBlock >= 601 ? '100%' : `${Math.min(99, Math.floor((currentBlock / 601) * 100))}%` }}
             </span>

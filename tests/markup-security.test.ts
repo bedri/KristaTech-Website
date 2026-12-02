@@ -84,7 +84,7 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     assert.match(indexVue, /<details\s+class="mescal-code-details/)
   })
 
-  it('aligns app templates with Balanced Model D, Hardening V4, Core v1.6.0.0, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
+  it('aligns app templates with Core v2.3.0.0, KTIP-0016, KTIP-0015, SegWit/Taproot, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
     const combinedMarkup = `${appVue}\n${indexVue}`
     for (const stalePattern of [
       /karekök/i,
@@ -95,6 +95,8 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
       /OP_MESCAL_HEADER/,
       /v1\.5\.7\.0/,
       /v1\.5\.8\.0/,
+      /v2\.0\.0\.1/,
+      /71001/,
       /3\/5–8\/15/,
       /3-of-5/,
       /35 \/ 40 \/ 15 \/ 10/,
@@ -102,10 +104,25 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
       /25,45/,
       /40%\/11/,
       /%40\/11/,
+      /60%\/15/,
+      /%60\/15/,
       /9-Tab/i,
       /9 Sekme/i,
       /7\+1\+3/,
+      /8\+2\+3\+2/,
+      /15[ -]Seat/i,
+      /15 Koltuk/i,
       /ADAM_FAIR_COORD_V4/,
+      /ADAM_FAIR_COORD_V5/,
+      /V4 M-4 PoSe/,
+      /PoW-Lock/i,
+      /250 \/ 10/,
+      /Option A/i,
+      /Seçenek A/i,
+      /UPGRADE_HARDENING/,
+      /UPGRADE_FAIRNESS/,
+      /UPGRADE_STAKE_MIN_DEPTH/,
+      /KTIP 01–14/,
       /Pre-Model D/i,
       /Model D Öncesi/i,
       /4[.,]800/,
@@ -117,19 +134,23 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     }
 
     for (const requiredTerm of [
-      'v2.0.0.1',
-      'Proto 71001',
-      'Hardening V4',
-      'ADAM_FAIR_COORD_V5',
+      'v2.3.0.0',
+      'Proto 71008',
+      'KTIP-0016',
+      'KTIP-0015',
+      'rewarddb',
+      'ADAM_MN_COORD_V6',
       '4/5–11/15',
-      'V4 M-4 PoSe',
-      '60%/15',
+      'KTLQ',
+      'OP_RETURN <"KTBRN">',
+      'OP_CHECKSIGADD',
+      'kt1q',
+      'kt1p',
       'MORE ▾',
       'Pin advanced tabs to top bar',
       'BIP324',
-      'kt1p',
       'wallet.dat',
-      'KTIP 01–14',
+      'KTIP 01–16',
       'PoL 3x'
     ]) {
       assert.ok(combinedMarkup.includes(requiredTerm), `Expected required protocol term in markup: ${requiredTerm}`)

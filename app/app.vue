@@ -98,8 +98,8 @@ const documentsList = computed(() => {
     },
     {
       id: 'miner',
-      title: isTr ? 'Madenci Kaydı (Coin-Lock & PoW-Lock)' : 'Miner Registration (Coin-Lock & PoW-Lock)',
-      badge: '250 / 10 KRISTA',
+      title: isTr ? 'Madenci Kaydı (Coin-Lock & Ücretsiz)' : 'Miner Registration (Coin-Lock & Free Entry)',
+      badge: '250 / 0 KRISTA',
       href: `${base}/${isTr ? 'Miner_Registration_TR.md' : 'Miner_Registration.md'}`
     },
     {
@@ -129,7 +129,7 @@ const documentsList = computed(() => {
     {
       id: 'releases',
       title: isTr ? 'Sürüm Notları' : 'Release Notes',
-      badge: 'v2.0.0.1',
+      badge: 'v2.3.0.0',
       href: `${base}/release-notes.md`
     }
   ]
@@ -602,13 +602,13 @@ onUnmounted(() => {
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-cobalt-400/15 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-400/30">
-                Core v2.0.0.1 • Proto 71001
+                Core v2.3.0.0 • Proto 71008
               </span>
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300 border border-coral-400/30">
-                BLS12-381 • BIP324 P2P v2
+                SegWit/Taproot (kt1q/kt1p) • BIP324
               </span>
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-cobalt-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-cobalt-200/70 dark:border-slate-700">
-                MESCAL v2 (kt1p) • 210M Cap
+                KTIP-0015 rewarddb • 210M Cap
               </span>
             </div>
           </div>
