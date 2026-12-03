@@ -4,7 +4,8 @@ import {
   FALLBACK_BLOCKCHAIN_STATUS
 } from '../utils/statusSecurity'
 
-const UPSTREAM_STATUS_URL = 'http://127.0.0.1:27799/api/status'
+const UPSTREAM_STATUS_URL =
+  process.env.NUXT_EXPLORER_STATUS_URL || 'http://127.0.0.1:27799/api/status'
 const UPSTREAM_TIMEOUT_MS = 2500
 const STATUS_CACHE_TTL_MS = 3000
 

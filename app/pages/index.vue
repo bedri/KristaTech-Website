@@ -23,9 +23,9 @@ const { data: statusData, refresh } = await useFetch('/api/status', {
 })
 
 // 1. Live Blockchain & Milestone Telemetry
-const currentBlock = ref(sanitizeBlockHeight(statusData.value?.height, 997))
+const currentBlock = ref(sanitizeBlockHeight(statusData.value?.height, 0))
 const masternodesCount = computed(() => statusData.value?.masternodes?.enabled ?? 0)
-const circulatingSupply = computed(() => statusData.value?.totalSupply ?? 16932)
+const circulatingSupply = computed(() => statusData.value?.totalSupply ?? 0)
 
 const nextMilestone = computed(() => calculateNextMilestone(currentBlock.value, locale.value))
 
@@ -580,7 +580,7 @@ const researchPapers = computed(() => {
                   <div class="flex items-center gap-2">
                     <span class="font-extrabold text-sm text-slate-800 dark:text-white">KRISTA CORE STACK</span>
                     <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-coral-400/15 text-coral-700 dark:text-coral-300 border border-coral-400/30">
-                      LIVE
+                      {{ statusData?.success && currentBlock > 0 ? 'LIVE' : 'SYNCING' }}
                     </span>
                   </div>
                   <span class="text-xs text-cobalt-600 dark:text-cobalt-300 font-medium block mt-0.5">{{ nextMilestone.eraName }}</span>
@@ -588,7 +588,7 @@ const researchPapers = computed(() => {
               </div>
               <div class="text-right font-mono">
                 <span class="text-[11px] text-slate-500 dark:text-slate-400 block">{{ t('currentBlockLabel') }}</span>
-                <span class="text-xl font-extrabold text-cobalt-700 dark:text-cobalt-300">#{{ currentBlock.toLocaleString() }}</span>
+                <span class="text-xl font-extrabold text-cobalt-700 dark:text-cobalt-300">{{ currentBlock > 0 ? `#${currentBlock.toLocaleString()}` : '—' }}</span>
               </div>
             </div>
 

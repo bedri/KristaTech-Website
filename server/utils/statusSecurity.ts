@@ -65,12 +65,12 @@ export interface SanitizedBlockchainStatus {
 
 export const FALLBACK_BLOCKCHAIN_STATUS: Readonly<SanitizedBlockchainStatus> = Object.freeze({
   success: false,
-  height: 997,
+  height: 0,
   connections: 0,
   masternodes: {
     enabled: 0
   },
-  totalSupply: 16932
+  totalSupply: 0
 })
 
 /**
