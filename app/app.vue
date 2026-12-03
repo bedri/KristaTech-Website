@@ -687,6 +687,39 @@ onUnmounted(() => {
               </li>
               <li>
                 <a
+                  href="https://wallet.kristalteknoloji.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-500 dark:text-slate-400 hover:text-cobalt-700 dark:hover:text-white transition-colors inline-flex items-center gap-2"
+                >
+                  <span class="w-4 h-4 text-center font-mono font-bold text-cobalt-500" aria-hidden="true">↗</span>
+                  <span>Web Wallet</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://mescal.kristalteknoloji.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-500 dark:text-slate-400 hover:text-cobalt-700 dark:hover:text-white transition-colors inline-flex items-center gap-2"
+                >
+                  <span class="w-4 h-4 text-center font-mono font-bold text-coral-500" aria-hidden="true">↗</span>
+                  <span>MESCAL Studio</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://treasury.kristalteknoloji.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-500 dark:text-slate-400 hover:text-cobalt-700 dark:hover:text-white transition-colors inline-flex items-center gap-2"
+                >
+                  <span class="w-4 h-4 text-center font-mono font-bold text-cobalt-500" aria-hidden="true">↗</span>
+                  <span>Treasury Portal</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://github.com/bedri/KristaTech-KRISTA/releases"
                   target="_blank"
                   rel="noopener noreferrer"
