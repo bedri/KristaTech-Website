@@ -8,6 +8,7 @@ export const MAX_SAFE_BLOCK_HEIGHT = 10_000_000
 export const MAX_SUPPLY_KRISTA = 210_000_000
 export const MAX_LOCKTIME_BLOCKS = 5_256_000 // ~5 years at 30s/block
 export const MASTERNODE_COLLATERAL = 4_200
+export const MODEL_D_LLMQ_RAMP_MNS = 25
 
 export function sanitizeLocale(input: unknown, fallback: Locale = 'tr'): Locale {
   if (typeof input === 'string') {
@@ -76,8 +77,8 @@ export function calculateNextMilestone(heightInput: unknown, localeInput: unknow
       prev: 1,
       eraName: isTr ? 'Aşama 1: Başlangıç PoW, SegWit & MESCAL v2' : 'Phase 1: Bootstrap PoW, SegWit & MESCAL v2',
       nextName: isTr
-        ? 'Aşama 2: UPGRADE_MODELD (50/30/20) + PoMBL v12 + PoBLS (Blok 200)'
-        : 'Phase 2: UPGRADE_MODELD (50/30/20) + PoMBL v12 + PoBLS (Block 200)',
+        ? 'Aşama 2: UPGRADE_MODELD (45/35/20) + PoMBL v12 + PoBLS (Blok 200)'
+        : 'Phase 2: UPGRADE_MODELD (45/35/20) + PoMBL v12 + PoBLS (Block 200)',
       remaining: 200 - h,
       progress: Math.min(100, Math.max(2, (h / 200) * 100))
     }
@@ -87,7 +88,7 @@ export function calculateNextMilestone(heightInput: unknown, localeInput: unknow
     return {
       target: 601,
       prev: 200,
-      eraName: isTr ? 'Aşama 2 Aktif: Model D (50/30/20) + PoMBL v12 + PoBLS' : 'Phase 2 Active: Model D (50/30/20) + PoMBL v12 + PoBLS',
+      eraName: isTr ? 'Aşama 2 Aktif: Model D (45/35/20) + PoMBL v12 + PoBLS' : 'Phase 2 Active: Model D (45/35/20) + PoMBL v12 + PoBLS',
       nextName: isTr ? 'Aşama 3: PoS 600-Onay Olgunluğu (Blok 601)' : 'Phase 3: PoS 600-Conf Maturity (Block 601)',
       remaining: 601 - h,
       progress: Math.min(100, Math.max(5, ((h - 200) / (601 - 200)) * 100))
@@ -165,7 +166,10 @@ export interface ModelDSplitPercentages {
   producer: number
 }
 
-export function calculateModelDSplits(heightInput: unknown): ModelDSplitPercentages {
+export function calculateModelDSplits(
+  heightInput: unknown,
+  activeMnCountInput: unknown = MODEL_D_LLMQ_RAMP_MNS
+): ModelDSplitPercentages {
   const raw = typeof heightInput === 'number' ? heightInput : Number(heightInput)
   if (!Number.isFinite(raw) || raw <= 1) {
     return {
@@ -182,11 +186,16 @@ export function calculateModelDSplits(heightInput: unknown): ModelDSplitPercenta
   const remaining = parseFloat((100.0 - devPercent).toFixed(4))
 
   if (h >= 200) {
+    const rawM = typeof activeMnCountInput === 'number' ? activeMnCountInput : Number(activeMnCountInput)
+    const m = Number.isFinite(rawM) ? Math.max(0, Math.floor(rawM)) : MODEL_D_LLMQ_RAMP_MNS
+    const effRamp = Math.max(1, Math.min(m, MODEL_D_LLMQ_RAMP_MNS))
+    const quorum = parseFloat(((remaining * 0.35 * effRamp) / MODEL_D_LLMQ_RAMP_MNS).toFixed(4))
+    const participants = parseFloat((remaining * 0.70 - quorum).toFixed(4))
     return {
       dev: devPercent,
       mn: parseFloat((remaining * 0.10).toFixed(4)),
-      quorum: parseFloat((remaining * 0.40).toFixed(4)),
-      participants: parseFloat((remaining * 0.30).toFixed(4)),
+      quorum,
+      participants,
       producer: parseFloat((remaining * 0.20).toFixed(4))
     }
   }
@@ -209,9 +218,12 @@ export interface ModelDRewardAmounts {
   producer: number
 }
 
-export function calculateRewardAmounts(heightInput: unknown): ModelDRewardAmounts {
+export function calculateRewardAmounts(
+  heightInput: unknown,
+  activeMnCountInput: unknown = MODEL_D_LLMQ_RAMP_MNS
+): ModelDRewardAmounts {
   const total = calculateTotalBlockReward(heightInput)
-  const splits = calculateModelDSplits(heightInput)
+  const splits = calculateModelDSplits(heightInput, activeMnCountInput)
 
   return {
     total,

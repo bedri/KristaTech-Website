@@ -143,13 +143,13 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       assert.equal(amounts.producer, 15.81)
     })
 
-    it('activates uniform 93% KTIP-0016 Model D 10/40/30/20 (50/30/20) pool splits from block 200 onward', () => {
+    it('activates uniform 93% KTIP-0016 Model D 10/35/35/20 (45/35/20) steady-state and M < 25 LLMQ ramp-in pool splits from block 200 onward', () => {
       const splits = calculateModelDSplits(200)
       assert.equal(splits.dev, 7.0)
-      // Remaining = 93.0% (10% Passive MN + 40% Signer LLMQ + 30% ADAM Miners + 20% Producer)
+      // Steady-state (M >= 25): Remaining = 93.0% (10% Passive MN + 35% Signer LLMQ + 35% ADAM Miners + 20% Producer)
       assert.equal(splits.mn, 9.3)
-      assert.equal(splits.quorum, 37.2)
-      assert.equal(splits.participants, 27.9)
+      assert.equal(splits.quorum, 32.55)
+      assert.equal(splits.participants, 32.55)
       assert.equal(splits.producer, 18.6)
       const sum = splits.dev + splits.mn + splits.quorum + splits.participants + splits.producer
       assert.equal(parseFloat(sum.toFixed(4)), 100)
@@ -157,18 +157,45 @@ describe('Protocol & Cryptoeconomic Utilities (app/utils/protocol.ts)', () => {
       const amounts = calculateRewardAmounts(200)
       assert.equal(amounts.total, 17)
       assert.equal(amounts.mn, 1.581)
-      assert.equal(amounts.quorum, 6.324)
-      assert.equal(amounts.participants, 4.743)
+      assert.equal(amounts.quorum, 5.5335)
+      assert.equal(amounts.participants, 5.5335)
       assert.equal(amounts.producer, 3.162)
       assert.equal(amounts.dev, 1.19)
 
       const q2Amounts = calculateRewardAmounts(259202)
       assert.equal(q2Amounts.total, 16.6345)
       assert.equal(q2Amounts.mn, 1.547)
-      assert.equal(q2Amounts.quorum, 6.188)
-      assert.equal(q2Amounts.participants, 4.641)
+      assert.equal(q2Amounts.quorum, 5.4145)
+      assert.equal(q2Amounts.participants, 5.4145)
       assert.equal(q2Amounts.producer, 3.094)
       assert.equal(q2Amounts.dev, 1.1644)
+
+      // Early-MN LLMQ ramp-in (M < 25) shifts unused LLMQ share 1:1 to ADAM miners with 0% inflation
+      const splitsM5 = calculateModelDSplits(200, 5)
+      assert.equal(splitsM5.quorum, 6.51)
+      assert.equal(splitsM5.participants, 58.59)
+      assert.equal(
+        parseFloat((splitsM5.dev + splitsM5.mn + splitsM5.quorum + splitsM5.participants + splitsM5.producer).toFixed(4)),
+        100
+      )
+      const amountsM5 = calculateRewardAmounts(200, 5)
+      assert.equal(amountsM5.total, 17)
+      assert.equal(amountsM5.quorum, 1.1067)
+      assert.equal(amountsM5.participants, 9.9603)
+      assert.equal(amountsM5.mn, 1.581)
+      assert.equal(amountsM5.producer, 3.162)
+
+      const splitsM1 = calculateModelDSplits(200, 1)
+      assert.equal(splitsM1.quorum, 1.302)
+      assert.equal(splitsM1.participants, 63.798)
+      assert.equal(
+        parseFloat((splitsM1.dev + splitsM1.mn + splitsM1.quorum + splitsM1.participants + splitsM1.producer).toFixed(4)),
+        100
+      )
+      const amountsM1 = calculateRewardAmounts(200, 1)
+      assert.equal(amountsM1.total, 17)
+      assert.equal(amountsM1.quorum, 0.2213)
+      assert.equal(amountsM1.participants, 10.8457)
     })
   })
 

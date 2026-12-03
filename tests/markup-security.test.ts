@@ -84,7 +84,7 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     assert.match(indexVue, /<details\s+class="mescal-code-details/)
   })
 
-  it('aligns app templates with Core v2.3.0.0, KTIP-0016, KTIP-0015, SegWit/Taproot, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
+  it('aligns app templates with Core v2.3.1.0, KTIP-0016, KTIP-0015, SegWit/Taproot, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
     const combinedMarkup = `${appVue}\n${indexVue}`
     for (const stalePattern of [
       /karekök/i,
@@ -96,10 +96,19 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
       /v1\.5\.7\.0/,
       /v1\.5\.8\.0/,
       /v2\.0\.0\.1/,
+      /v2\.3\.0\.0/,
       /71001/,
+      /71008/,
       /3\/5–8\/15/,
       /3-of-5/,
       /35 \/ 40 \/ 15 \/ 10/,
+      /50\/30\/20/,
+      /%50\/%30\/%20/,
+      /6 Coin-Lock/i,
+      /4 Free/i,
+      /4 Ücretsiz/i,
+      /cap 240/i,
+      /240 kapasite/i,
       /25\.45%/,
       /25,45/,
       /40%\/11/,
@@ -134,8 +143,9 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     }
 
     for (const requiredTerm of [
-      'v2.3.0.0',
-      'Proto 71008',
+      'v2.3.1.0',
+      'Proto 71009',
+      '45/35/20',
       'KTIP-0016',
       'KTIP-0015',
       'rewarddb',

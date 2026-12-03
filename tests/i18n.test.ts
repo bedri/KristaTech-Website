@@ -37,26 +37,28 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.equal(translate('__proto__', 'brandName'), 'KRISTA')
   })
 
-  it('aligns bilingual protocol copy with Core v2.3.0.0 (KTIP-0016, KTIP-0015, BASE_NETWORK, UPGRADE_MODELD & MESCAL v2)', () => {
-    assert.ok(translations.en.adamBadge.includes('10-Seat (6 Coin-Lock + 4 Free)'))
-    assert.ok(translations.tr.adamBadge.includes('10 Koltuk (6 Coin-Lock + 4 Ücretsiz)'))
+  it('aligns bilingual protocol copy with Core v2.3.1.0 (KTIP-0016, KTIP-0015, BASE_NETWORK, UPGRADE_MODELD & MESCAL v2)', () => {
+    assert.ok(translations.en.adamBadge.includes('10-Seat (5 Coin-Lock + 5 Free)'))
+    assert.ok(translations.tr.adamBadge.includes('10 Koltuk (5 Coin-Lock + 5 Ücretsiz)'))
 
     assert.ok(translations.en.adamDesc.includes('KTIP-0016'))
     assert.ok(translations.en.adamDesc.includes('ADAM_MN_COORD_V6'))
     assert.ok(translations.en.adamDesc.includes('10-seat'))
-    assert.ok(translations.en.adamDesc.includes('6 Coin-Lock'))
+    assert.ok(translations.en.adamDesc.includes('5 Coin-Lock'))
     assert.ok(translations.en.adamDesc.includes('ADAM_VRF_KEY_MATURITY=100'))
     assert.ok(translations.en.adamDesc.includes('15–19 bit'))
-    assert.ok(translations.en.adamDesc.includes('240'))
+    assert.ok(translations.en.adamDesc.includes('cap 150'))
+    assert.ok(translations.en.adamDesc.includes('240-block lease'))
     assert.ok(translations.en.adamDesc.includes('4,080'))
 
     assert.ok(translations.tr.adamDesc.includes('KTIP-0016'))
     assert.ok(translations.tr.adamDesc.includes('ADAM_MN_COORD_V6'))
     assert.ok(translations.tr.adamDesc.includes('10 koltuklu'))
-    assert.ok(translations.tr.adamDesc.includes('6 Coin-Lock'))
+    assert.ok(translations.tr.adamDesc.includes('5 Coin-Lock'))
     assert.ok(translations.tr.adamDesc.includes('ADAM_VRF_KEY_MATURITY=100'))
     assert.ok(translations.tr.adamDesc.includes('15–19 bit'))
-    assert.ok(translations.tr.adamDesc.includes('240'))
+    assert.ok(translations.tr.adamDesc.includes('150 kapasiteli'))
+    assert.ok(translations.tr.adamDesc.includes('240 blok kiralama'))
     assert.ok(translations.tr.adamDesc.includes('4.080'))
 
     assert.ok(translations.en.poblsDesc.includes('KTDIP3'))
@@ -66,7 +68,7 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.ok(translations.en.poblsDesc.includes('4-of-5'))
     assert.ok(translations.en.poblsDesc.includes('11-of-15'))
     assert.ok(translations.en.poblsDesc.includes('25s'))
-    assert.ok(translations.en.poblsDesc.includes('40%'))
+    assert.ok(translations.en.poblsDesc.includes('35%'))
     assert.ok(translations.en.poblsDesc.includes('KTLQ'))
     assert.ok(translations.en.poblsDesc.includes('KTIP-0015'))
     assert.ok(translations.en.poblsDesc.includes('rewarddb'))
@@ -78,32 +80,32 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.ok(translations.tr.poblsDesc.includes('4-of-5'))
     assert.ok(translations.tr.poblsDesc.includes('11-of-15'))
     assert.ok(translations.tr.poblsDesc.includes('25 sn'))
-    assert.ok(translations.tr.poblsDesc.includes('%40'))
+    assert.ok(translations.tr.poblsDesc.includes('%35'))
     assert.ok(translations.tr.poblsDesc.includes('KTLQ'))
     assert.ok(translations.tr.poblsDesc.includes('KTIP-0015'))
     assert.ok(translations.tr.poblsDesc.includes('rewarddb'))
 
     assert.ok(translations.en.masternodeReward.includes('10%'))
     assert.ok(translations.en.masternodeReward.includes('rewarddb'))
-    assert.ok(translations.en.quorumReward.includes('40%'))
+    assert.ok(translations.en.quorumReward.includes('35%'))
     assert.ok(translations.en.quorumReward.includes('KTLQ'))
     assert.ok(translations.en.validatorReward.includes('20%'))
     assert.ok(translations.en.validatorReward.includes('17%'))
-    assert.ok(translations.en.participantsReward.includes('30% / 10'))
-    assert.ok(translations.en.participantsReward.includes('3.00%'))
-    assert.ok(translations.en.participantsReward.includes('6 Coin-Lock'))
-    assert.ok(translations.en.participantsReward.includes('4 Free'))
+    assert.ok(translations.en.participantsReward.includes('35%+ / 10'))
+    assert.ok(translations.en.participantsReward.includes('3.50%'))
+    assert.ok(translations.en.participantsReward.includes('5 Coin-Lock'))
+    assert.ok(translations.en.participantsReward.includes('5 Free'))
 
     assert.ok(translations.tr.masternodeReward.includes('%10'))
     assert.ok(translations.tr.masternodeReward.includes('rewarddb'))
-    assert.ok(translations.tr.quorumReward.includes('%40'))
+    assert.ok(translations.tr.quorumReward.includes('%35'))
     assert.ok(translations.tr.quorumReward.includes('KTLQ'))
     assert.ok(translations.tr.validatorReward.includes('%20'))
     assert.ok(translations.tr.validatorReward.includes('%17'))
-    assert.ok(translations.tr.participantsReward.includes('%30 / 10'))
-    assert.ok(translations.tr.participantsReward.includes('%3,00'))
-    assert.ok(translations.tr.participantsReward.includes('6 Coin-Lock'))
-    assert.ok(translations.tr.participantsReward.includes('4 Ücretsiz'))
+    assert.ok(translations.tr.participantsReward.includes('%35+ / 10'))
+    assert.ok(translations.tr.participantsReward.includes('%3,50'))
+    assert.ok(translations.tr.participantsReward.includes('5 Coin-Lock'))
+    assert.ok(translations.tr.participantsReward.includes('5 Ücretsiz'))
 
     assert.ok(translations.en.mescalDesc.includes('MESCAL v2'))
     assert.ok(translations.en.mescalDesc.includes('kt1q'))
@@ -139,7 +141,7 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
 
     assert.ok(translations.en.phase2Desc.includes('UPGRADE_MODELD'))
     assert.ok(translations.en.phase2Desc.includes('KTIP-0016'))
-    assert.ok(translations.en.phase2Desc.includes('50/30/20'))
+    assert.ok(translations.en.phase2Desc.includes('45/35/20'))
     assert.ok(translations.en.phase2Desc.includes('4/5–11/15'))
     assert.ok(translations.en.phase2Desc.includes('KTLQ'))
     assert.ok(translations.en.phase3Desc.includes('600'))
@@ -147,7 +149,7 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
 
     assert.ok(translations.tr.phase2Desc.includes('UPGRADE_MODELD'))
     assert.ok(translations.tr.phase2Desc.includes('KTIP-0016'))
-    assert.ok(translations.tr.phase2Desc.includes('%50/%30/%20'))
+    assert.ok(translations.tr.phase2Desc.includes('%45/%35/%20'))
     assert.ok(translations.tr.phase2Desc.includes('4/5–11/15'))
     assert.ok(translations.tr.phase2Desc.includes('KTLQ'))
     assert.ok(translations.tr.phase3Desc.includes('600'))
@@ -166,6 +168,17 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
       '18 dinamik',
       'v1.5.7.0',
       'v1.5.8.0',
+      'v2.3.0.0',
+      '71008',
+      '50/30/20',
+      '%50/%30/%20',
+      '6 coin-lock',
+      '4 free',
+      '4 ücretsiz',
+      'cap 240',
+      '240 kapasite',
+      '3.00%/seat',
+      '%3,00/koltuk',
       'adam_fair_coord_v4',
       'adam_fair_coord_v5',
       '>=55%',
