@@ -129,7 +129,7 @@ const documentsList = computed(() => {
     {
       id: 'releases',
       title: isTr ? 'Sürüm Notları' : 'Release Notes',
-      badge: 'v2.3.1.0',
+      badge: 'v2.5.0.0',
       href: `${base}/release-notes.md`
     }
   ]
@@ -400,7 +400,7 @@ onUnmounted(() => {
 
           <!-- Wallet Download Button -->
           <a
-            href="https://github.com/bedri/KristaTech-KRISTA/releases"
+            href="https://github.com/bedri/KristaTech-KRISTA/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
             class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-cobalt-300/70 dark:border-cobalt-400/35 bg-white/80 dark:bg-slate-800/80 hover:border-coral-400/60 text-cobalt-700 dark:text-cobalt-200 transition-all"
@@ -554,7 +554,7 @@ onUnmounted(() => {
             <span>{{ t('explorer') }}</span>
           </a>
           <a
-            href="https://github.com/bedri/KristaTech-KRISTA/releases"
+            href="https://github.com/bedri/KristaTech-KRISTA/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
             class="w-full py-2.5 px-4 rounded-xl text-center font-bold text-sm border border-cobalt-300/70 dark:border-cobalt-400/35 text-cobalt-700 dark:text-cobalt-200 bg-cobalt-50/70 dark:bg-slate-800 flex items-center justify-center gap-2"
@@ -602,7 +602,7 @@ onUnmounted(() => {
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-cobalt-400/15 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-400/30">
-                Core v2.3.1.0 • Proto 71009
+                Core v2.5.0.0 • Proto 71012
               </span>
               <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-coral-400/15 text-coral-700 dark:text-coral-300 border border-coral-400/30">
                 SegWit/Taproot (kt1q/kt1p) • BIP324
@@ -720,7 +720,7 @@ onUnmounted(() => {
               </li>
               <li>
                 <a
-                  href="https://github.com/bedri/KristaTech-KRISTA/releases"
+                  href="https://github.com/bedri/KristaTech-KRISTA/releases/latest"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="text-slate-500 dark:text-slate-400 hover:text-cobalt-700 dark:hover:text-white transition-colors inline-flex items-center gap-2"
