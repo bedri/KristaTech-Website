@@ -84,7 +84,7 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     assert.match(indexVue, /<details\s+class="mescal-code-details/)
   })
 
-  it('aligns app templates with Core v2.5.0.0, KTIP-0016, KTIP-0015, SegWit/Taproot, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
+  it('aligns app templates with Core v2.6.0.0, KTIP-0016, KTIP-0015, SegWit/Taproot, KTDIP3, BIP324 & MESCAL v2 without stale protocol specs', () => {
     const combinedMarkup = `${appVue}\n${indexVue}`
     for (const stalePattern of [
       /karekök/i,
@@ -98,6 +98,7 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
       /v2\.0\.0\.1/,
       /v2\.3\.0\.0/,
       /v2\.3\.1\.0/,
+      /v2\.5\.0\.0/,
       /71001/,
       /71008/,
       /71009/,
@@ -145,7 +146,7 @@ describe('Template Security, Accessibility & Brand Compliance (app/app.vue & app
     }
 
     for (const requiredTerm of [
-      'v2.5.0.0',
+      'v2.6.0.0',
       'Proto 71012',
       '45/35/20',
       'KTIP-0016',

@@ -312,7 +312,7 @@ const chainSpecs = computed(() => {
     },
     {
       label: isTr ? 'Protokol ve Çekirdek Sürüm' : 'Protocol & Core Release',
-      value: 'v2.5.0.0 (Proto 71012 • 3-Enum Upgrades • 8 MB / 30s • SegWit/Taproot • BIP324 • Erlay)'
+      value: 'v2.6.0.0 (Proto 71012 • 3-Enum Upgrades • 8 MB / 30s • SegWit/Taproot • BIP324 • Erlay)'
     },
     {
       label: isTr ? 'Adres Ön Eki ve DNS Seeder' : 'Address Prefix & DNS Seeder',
@@ -321,8 +321,8 @@ const chainSpecs = computed(() => {
     {
       label: isTr ? 'Cüzdan ve Ekosistem Ailesi' : 'Wallet & Ecosystem Suite',
       value: isTr
-        ? 'Qt Core v2.5.0.0 (SQLite3 + BIP-352 + Canlı Accruing Ödül + MORE ▾ menüsü, "Pin advanced tabs to top bar") • Light/PWA • Mobil • MV3 • Electrum'
-        : 'Qt Core v2.5.0.0 (SQLite3 + BIP-352 + Live Accruing UI + MORE ▾ overflow menu, "Pin advanced tabs to top bar") • Light/PWA • Mobile • MV3 • Electrum'
+        ? 'Qt Core v2.6.0.0 (SQLite3 + BIP-352 + Pruning/AssumeUTXO + Descriptors/HWI + Canlı Accruing Ödül + MORE ▾ menüsü, "Pin advanced tabs to top bar") • Light/PWA • Mobil • MV3 • Electrum'
+        : 'Qt Core v2.6.0.0 (SQLite3 + BIP-352 + Pruning/AssumeUTXO + Descriptors/HWI + Live Accruing UI + MORE ▾ overflow menu, "Pin advanced tabs to top bar") • Light/PWA • Mobile • MV3 • Electrum'
     }
   ]
 })
@@ -481,7 +481,7 @@ const researchPapers = computed(() => {
             </span>
             <span class="hidden sm:inline text-cobalt-200 dark:text-slate-700">•</span>
             <span class="hidden sm:inline text-xs font-mono text-slate-500 dark:text-slate-400">
-              Core v2.5.0.0 • Proto 71012
+              Core v2.6.0.0 • Proto 71012
             </span>
           </div>
 

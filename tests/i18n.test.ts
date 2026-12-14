@@ -37,7 +37,7 @@ describe('Internationalization & Translation Security (app/composables/useI18n.t
     assert.equal(translate('__proto__', 'brandName'), 'KRISTA')
   })
 
-  it('aligns bilingual protocol copy with Core v2.5.0.0 (KTIP-0016, KTIP-0015, BASE_NETWORK, UPGRADE_MODELD & MESCAL v2)', () => {
+  it('aligns bilingual protocol copy with Core v2.6.0.0 (KTIP-0016, KTIP-0015, BASE_NETWORK, UPGRADE_MODELD & MESCAL v2)', () => {
     assert.ok(translations.en.adamBadge.includes('10-Seat (5 Coin-Lock + 5 Free)'))
     assert.ok(translations.tr.adamBadge.includes('10 Koltuk (5 Coin-Lock + 5 Ücretsiz)'))
 
